@@ -1,0 +1,1495 @@
+{
+	"info": {
+		"_postman_id": "627bbe49-4204-47e0-8185-943319479c9c",
+		"name": "Events API",
+		"description": "Comprehensive API documentation for the Events project.\n\nContact Support:\n Email: work.threepointdev@gmail.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "16782346"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "login",
+					"item": [
+						{
+							"name": "User Login",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"FDdZubTEaKhn42@waVohiMyzjkNGCkqYsyYTXNwDQfa.zhi\",\n  \"password\": \"string\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/login/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"login",
+										""
+									]
+								},
+								"description": "Login with email and password to get authentication token."
+							},
+							"response": [
+								{
+									"name": "Login successful",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"email\": \"FDdZubTEaKhn42@waVohiMyzjkNGCkqYsyYTXNwDQfa.zhi\",\n  \"password\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/login/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"login",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"token\": \"1234567890abcdef...\",\n  \"user\": {\n    \"id\": 1,\n    \"email\": \"test@example.com\",\n    \"full_name\": \"Test User\"\n  }\n}"
+								},
+								{
+									"name": "Invalid email or password",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"email\": \"FDdZubTEaKhn42@waVohiMyzjkNGCkqYsyYTXNwDQfa.zhi\",\n  \"password\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/auth/login/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"auth",
+												"login",
+												""
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "text",
+									"header": [],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "v1",
+			"item": [
+				{
+					"name": "events",
+					"item": [
+						{
+							"name": "create",
+							"item": [
+								{
+									"name": "Create Event",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/v1/events/create/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"events",
+												"create",
+												""
+											]
+										},
+										"description": "Create a new event with details and packages"
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1999-05-08\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1954-03-22\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"id\": 9460,\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"id\": 9668,\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"id\": 5054,\n  \"cover_image\": \"string\",\n  \"description\": \"string\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{event_id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "Delete Venue",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/:event_id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														":event_id",
+														"delete",
+														""
+													],
+													"variable": [
+														{
+															"key": "event_id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Delete an event by ID"
+											},
+											"response": [
+												{
+													"name": "Event deleted successfully",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/events/:event_id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"events",
+																":event_id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "event_id"
+																}
+															]
+														}
+													},
+													"status": "No Content",
+													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "update",
+									"item": [
+										{
+											"name": "Update Event",
+											"request": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/:event_id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														":event_id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "event_id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Update an existing event and its details/packages"
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/events/:event_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"events",
+																":event_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "event_id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1999-05-08\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1954-03-22\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"id\": 9460,\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"id\": 9668,\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"id\": 5054,\n  \"cover_image\": \"string\",\n  \"description\": \"string\"\n}"
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Get Specific Event Details",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/events/:event_id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"events",
+												":event_id",
+												""
+											],
+											"variable": [
+												{
+													"key": "event_id",
+													"value": "string",
+													"description": "(Required) "
+												}
+											]
+										},
+										"description": "Get details of a particular event by ID"
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/:event_id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														":event_id",
+														""
+													],
+													"variable": [
+														{
+															"key": "event_id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1999-05-08\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1954-03-22\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"id\": 9460,\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"id\": 9668,\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"id\": 5054,\n  \"cover_image\": \"string\",\n  \"description\": \"string\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Get List of events",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/events/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"events",
+										""
+									]
+								},
+								"description": "Get list of all events"
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/events/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"events",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n  {\n    \"event_name\": \"string\",\n    \"event_date\": \"2012-12-08\",\n    \"detail\": {\n      \"venue_name\": \"string\",\n      \"event_date\": \"1967-04-24\",\n      \"guest_arrival_time\": \"string\",\n      \"program_begins_time\": \"string\",\n      \"event_concludes_time\": \"string\",\n      \"id\": 4556,\n      \"venue_detail\": \"string\",\n      \"venue_description\": \"string\",\n      \"date_description\": \"string\",\n      \"dress_code\": \"string\",\n      \"inclusions\": {}\n    },\n    \"package\": {\n      \"package_name\": \"string\",\n      \"package_price\": \"string\",\n      \"id\": 1000,\n      \"package_features\": {},\n      \"package_description\": \"string\"\n    },\n    \"id\": 8872,\n    \"cover_image\": \"string\",\n    \"description\": \"string\"\n  },\n  {\n    \"event_name\": \"string\",\n    \"event_date\": \"2009-06-29\",\n    \"detail\": {\n      \"venue_name\": \"string\",\n      \"event_date\": \"1982-12-17\",\n      \"guest_arrival_time\": \"string\",\n      \"program_begins_time\": \"string\",\n      \"event_concludes_time\": \"string\",\n      \"id\": 801,\n      \"venue_detail\": \"string\",\n      \"venue_description\": \"string\",\n      \"date_description\": \"string\",\n      \"dress_code\": \"string\",\n      \"inclusions\": {}\n    },\n    \"package\": {\n      \"package_name\": \"string\",\n      \"package_price\": \"string\",\n      \"id\": 7116,\n      \"package_features\": {},\n      \"package_description\": \"string\"\n    },\n    \"id\": 1488,\n    \"cover_image\": \"string\",\n    \"description\": \"string\"\n  }\n]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "venues",
+					"item": [
+						{
+							"name": "create",
+							"item": [
+								{
+									"name": "Create Venue",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/v1/venues/create/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"venues",
+												"create",
+												""
+											]
+										},
+										"description": "Create a new venue along with details and cards."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+										},
+										{
+											"name": "Validation error",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{venue_id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "Delete Venue",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/:venue_id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														":venue_id",
+														"delete",
+														""
+													],
+													"variable": [
+														{
+															"key": "venue_id",
+															"value": "5977",
+															"description": "(Required) ID of the venue"
+														}
+													]
+												},
+												"description": "Delete a venue and all associated details/cards."
+											},
+											"response": [
+												{
+													"name": "Venue deleted successfully",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "No Content",
+													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Venue not found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "update",
+									"item": [
+										{
+											"name": "Update Venue",
+											"request": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														":venue_id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "venue_id",
+															"value": "5977",
+															"description": "(Required) ID of the venue"
+														}
+													]
+												},
+												"description": "Update an existing venue, its details, and its cards."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+												},
+												{
+													"name": "Validation error",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Venue not found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										},
+										{
+											"name": "Partial Update Venue",
+											"request": {
+												"method": "PATCH",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														":venue_id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "venue_id",
+															"value": "5977",
+															"description": "(Required) ID of the venue"
+														}
+													]
+												},
+												"description": "Partially update a venue, its details, and its cards."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+												},
+												{
+													"name": "Validation error",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Venue not found",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/venues/:venue_id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"venues",
+																":venue_id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "venue_id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Get Venue Details",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/venues/:venue_id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"venues",
+												":venue_id",
+												""
+											],
+											"variable": [
+												{
+													"key": "venue_id",
+													"value": "5977",
+													"description": "(Required) ID of the venue"
+												}
+											]
+										},
+										"description": "Retrieve details of a specific venue by ID."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/:venue_id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														":venue_id",
+														""
+													],
+													"variable": [
+														{
+															"key": "venue_id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+										},
+										{
+											"name": "Venue not found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/venues/:venue_id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"venues",
+														":venue_id",
+														""
+													],
+													"variable": [
+														{
+															"key": "venue_id"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "List Venues",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/venues/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"venues",
+										""
+									]
+								},
+								"description": "Get a list of all venues with details and cards."
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/venues/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"venues",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n  {\n    \"name\": \"string\",\n    \"detail\": {\n      \"id\": 7763,\n      \"cover_image\": \"string\",\n      \"subtitle\": \"string\",\n      \"description\": \"string\",\n      \"why_choose_us\": \"string\",\n      \"cards\": [\n        {\n          \"title\": \"string\",\n          \"id\": 7165,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        },\n        {\n          \"title\": \"string\",\n          \"id\": 3372,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        }\n      ]\n    },\n    \"id\": 7955,\n    \"cover_image\": \"string\"\n  },\n  {\n    \"name\": \"string\",\n    \"detail\": {\n      \"id\": 6646,\n      \"cover_image\": \"string\",\n      \"subtitle\": \"string\",\n      \"description\": \"string\",\n      \"why_choose_us\": \"string\",\n      \"cards\": [\n        {\n          \"title\": \"string\",\n          \"id\": 1210,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        },\n        {\n          \"title\": \"string\",\n          \"id\": 691,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        }\n      ]\n    },\n    \"id\": 3275,\n    \"cover_image\": \"string\"\n  }\n]"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "username",
+				"value": "{{basicAuthUsername}}",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "{{basicAuthPassword}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:8000"
+		}
+	]
+}
