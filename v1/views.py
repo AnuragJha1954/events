@@ -8,9 +8,10 @@ from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 from django.core.mail import send_mail
 from django.conf import settings
-from .models import Venue, Event, EventDetail, EventPackage,VenueCard,VenueDetail, Customer, EventOrderItem, EventOrder
-from .serializers import VenueSerializer, EventSerializer, EventOrderCreateSerializer, EventOrderSerializer
-
+from .models import Venue, Event, EventDetail, EventPackage,VenueCard,VenueDetail, Customer, EventOrderItem, EventOrder, PromoCode,ContactDetail
+from .serializers import VenueSerializer, EventSerializer, EventOrderCreateSerializer, EventOrderSerializer, GetCustomerSerializer, PromoCodeSerializer,EventReportSerializer,EventPackageSerializer,ContactDetailSerializer
+from django.db.models import Count, Q, Sum
+from rest_framework.pagination import PageNumberPagination
 
 # Create your views here.
 
@@ -141,44 +142,13 @@ def delete_venue(request, venue_id):
 
 
 
-@swagger_auto_schema(
-    method="get",
-    responses={200: EventSerializer(many=True)},
-    operation_summary="Get List of events",
-    operation_description="Get list of all events"
-)
-@api_view(["GET"])
-@permission_classes([AllowAny])
-def get_events(request):
-    events = Event.objects.all()
-    serializer = EventSerializer(events, many=True)
-    return Response(serializer.data)
-
-
-@swagger_auto_schema(
-    method="get",
-    responses={200: EventSerializer()},
-    operation_summary="Get Specific Event Details",
-    operation_description="Get details of a particular event by ID"
-)
-@api_view(["GET"])
-@permission_classes([AllowAny])
-def get_event_detail(request, event_id):
-    try:
-        event = Event.objects.get(id=event_id)
-    except Event.DoesNotExist:
-        return Response({"error": "Event not found"}, status=status.HTTP_404_NOT_FOUND)
-
-    serializer = EventSerializer(event)
-    return Response(serializer.data)
-
+# -------------------- Event CRUD --------------------
 
 @swagger_auto_schema(
     method="post",
     request_body=EventSerializer,
-    responses={201: EventSerializer()},
-    operation_summary="Create Event",
-    operation_description="Create a new event with details and packages"
+    responses={201: EventSerializer, 400: "Bad Request"},
+    operation_description="Create a new Event along with EventDetail."
 )
 @api_view(["POST"])
 @permission_classes([AllowAny])
@@ -191,21 +161,51 @@ def create_event(request):
 
 
 @swagger_auto_schema(
-    method="put",
-    request_body=EventSerializer,
-    responses={200: EventSerializer()},
-    operation_summary="Update Event",
-    operation_description="Update an existing event and its details/packages"
+    method="get",
+    responses={200: EventSerializer(many=True)},
+    operation_description="List all events."
 )
-@api_view(["PUT"])
+@api_view(["GET"])
 @permission_classes([AllowAny])
-def update_event(request, event_id):
+def list_events(request):
+    events = Event.objects.all()
+    serializer = EventSerializer(events, many=True, context={"request": request})
+    return Response(serializer.data)
+
+
+@swagger_auto_schema(
+    method="get",
+    manual_parameters=[openapi.Parameter("pk", openapi.IN_PATH, description="Event ID", type=openapi.TYPE_INTEGER)],
+    responses={200: EventSerializer, 404: "Not Found"},
+    operation_description="Retrieve an event by ID."
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def get_event(request, pk):
     try:
-        event = Event.objects.get(id=event_id)
+        event = Event.objects.get(pk=pk)
     except Event.DoesNotExist:
         return Response({"error": "Event not found"}, status=status.HTTP_404_NOT_FOUND)
 
-    serializer = EventSerializer(event, data=request.data)
+    serializer = EventSerializer(event, context={"request": request})
+    return Response(serializer.data)
+
+
+@swagger_auto_schema(
+    method="put",
+    request_body=EventSerializer,
+    responses={200: EventSerializer, 400: "Bad Request"},
+    operation_description="Update an existing Event and its details."
+)
+@api_view(["PUT", "PATCH"])
+@permission_classes([AllowAny])
+def update_event(request, pk):
+    try:
+        event = Event.objects.get(pk=pk)
+    except Event.DoesNotExist:
+        return Response({"error": "Event not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = EventSerializer(event, data=request.data, partial=True)
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data)
@@ -214,20 +214,94 @@ def update_event(request, event_id):
 
 @swagger_auto_schema(
     method="delete",
-    responses={204: "Event deleted successfully"},
-    operation_summary="Delete Venue",
-    operation_description="Delete an event by ID"
+    manual_parameters=[openapi.Parameter("pk", openapi.IN_PATH, description="Event ID", type=openapi.TYPE_INTEGER)],
+    responses={204: "No Content", 404: "Not Found"},
+    operation_description="Delete an Event by ID."
 )
 @api_view(["DELETE"])
 @permission_classes([AllowAny])
-def delete_event(request, event_id):
+def delete_event(request, pk):
     try:
-        event = Event.objects.get(id=event_id)
+        event = Event.objects.get(pk=pk)
     except Event.DoesNotExist:
         return Response({"error": "Event not found"}, status=status.HTTP_404_NOT_FOUND)
 
     event.delete()
     return Response({"message": "Event deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+
+
+# -------------------- Package CRUD --------------------
+@swagger_auto_schema(
+    method="get",
+    responses={200: EventPackageSerializer(many=True)},
+    operation_description="List all Packages.",
+)
+
+@api_view(["GET"])
+def list_packages(request):
+    packages = EventPackage.objects.all()
+    serializer = EventPackageSerializer(packages, many=True)
+    return Response(serializer.data)
+
+@swagger_auto_schema(
+    method="get",
+    manual_parameters=[
+        openapi.Parameter("pk", openapi.IN_PATH, description="Package ID", type=openapi.TYPE_INTEGER)
+    ],
+    responses={200: EventPackageSerializer, 404: "Not Found"},
+    operation_description="Retrieve an Event Package by ID."
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def get_package(request, pk):
+    try:
+        package = EventPackage.objects.get(pk=pk)
+    except EventPackage.DoesNotExist:
+        return Response({"error": "Package not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = EventPackageSerializer(package)
+    return Response(serializer.data)
+
+
+@swagger_auto_schema(
+    method="put",
+    request_body=EventPackageSerializer,
+    responses={200: EventPackageSerializer, 400: "Bad Request"},
+    operation_description="Update an Event Package."
+)
+@api_view(["PUT", "PATCH"])
+@permission_classes([AllowAny])
+def update_package(request, pk):
+    try:
+        package = EventPackage.objects.get(pk=pk)
+    except EventPackage.DoesNotExist:
+        return Response({"error": "Package not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = EventPackageSerializer(package, data=request.data, partial=True)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@swagger_auto_schema(
+    method="delete",
+    manual_parameters=[
+        openapi.Parameter("pk", openapi.IN_PATH, description="Package ID", type=openapi.TYPE_INTEGER)
+    ],
+    responses={204: "No Content", 404: "Not Found"},
+    operation_description="Delete an Event Package by ID."
+)
+@api_view(["DELETE"])
+@permission_classes([AllowAny])
+def delete_package(request, pk):
+    try:
+        package = EventPackage.objects.get(pk=pk)
+    except EventPackage.DoesNotExist:
+        return Response({"error": "Package not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    package.delete()
+    return Response({"message": "Package deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
 
 
 booking_request_body = openapi.Schema(
@@ -272,6 +346,7 @@ def place_order(request):
     if serializer.is_valid():
         customer_data = serializer.validated_data["customer"]
         items_data = serializer.validated_data["items"]
+        promo_code_value = serializer.validated_data.get("promo_code")
 
         # Create/get customer
         customer, created = Customer.objects.get_or_create(
@@ -289,15 +364,39 @@ def place_order(request):
         for item in items_data:
             package = EventPackage.objects.get(id=item["package"])
             quantity = item["quantity"]
-            price = package.price
+            price = package.package_price
             total_price = price * quantity
 
             EventOrderItem.objects.create(
-                order=order, package=package, quantity=quantity,
-                price=price, total_price=total_price
+                order=order,
+                package=package,
+                quantity=quantity,
+                price=price,
+                total_price=total_price
             )
             total_amount += total_price
 
+        discount_applied = 0
+        applied_promo = None
+
+        # PromoCode Handling
+        if promo_code_value:
+            try:
+                promo = PromoCode.objects.get(code=promo_code_value)
+                if promo.is_valid():
+                    discount_applied = (promo.discount_percent / 100) * total_amount
+                    if promo.max_discount_amount and discount_applied > promo.max_discount_amount:
+                        discount_applied = promo.max_discount_amount
+                    total_amount -= discount_applied
+                    applied_promo = promo
+                    promo.usage_count += 1
+                    promo.save()
+                else:
+                    return Response({"error": "Promo code is invalid or expired."}, status=status.HTTP_400_BAD_REQUEST)
+            except PromoCode.DoesNotExist:
+                return Response({"error": "Promo code not found."}, status=status.HTTP_404_NOT_FOUND)
+
+        # Save final total
         order.total_amount = total_amount
         order.save()
 
@@ -305,7 +404,9 @@ def place_order(request):
         html_message = render_to_string("emails/order_confirmation.html", {
             "order": order,
             "customer": customer,
-            "items": order.items.all()
+            "items": order.items.all(),
+            "discount_applied": discount_applied,
+            "promo_code": applied_promo.code if applied_promo else None,
         })
         send_mail(
             subject=f"Order Confirmation - {order.order_id}",
@@ -315,7 +416,12 @@ def place_order(request):
             html_message=html_message
         )
 
-        return Response(EventOrderSerializer(order).data, status=status.HTTP_201_CREATED)
+        response_data = EventOrderSerializer(order).data
+        response_data["discount_applied"] = float(discount_applied)
+        response_data["promo_code"] = applied_promo.code if applied_promo else None
+
+        return Response(response_data, status=status.HTTP_201_CREATED)
+
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -335,3 +441,507 @@ def order_details(request, order_id):
     except EventOrder.DoesNotExist:
         return Response({"error": "Order not found"}, status=status.HTTP_404_NOT_FOUND)
     return Response(EventOrderSerializer(order).data)
+
+
+
+
+
+
+
+class StandardResultsSetPagination(PageNumberPagination):
+    page_size = 10
+    page_size_query_param = "page_size"
+    max_page_size = 50
+
+@swagger_auto_schema(
+    method="get",
+    operation_summary="Get Customer List with Search and Pagination",
+    manual_parameters=[
+        openapi.Parameter(
+            "search",
+            openapi.IN_QUERY,
+            description="Search customers by name, email, or phone",
+            type=openapi.TYPE_STRING,
+        ),
+        openapi.Parameter(
+            "page",
+            openapi.IN_QUERY,
+            description="Page number for pagination",
+            type=openapi.TYPE_INTEGER,
+        ),
+        openapi.Parameter(
+            "page_size",
+            openapi.IN_QUERY,
+            description="Number of records per page",
+            type=openapi.TYPE_INTEGER,
+        ),
+    ],
+    responses={200: "List of customers with summary stats"},
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def customer_list(request):
+    """
+    List all customers with search, pagination, and summary stats.
+    """
+    search = request.GET.get("search", "")
+
+    customers = Customer.objects.all()
+
+    if search:
+        customers = customers.filter(
+            Q(name__icontains=search)
+            | Q(email__icontains=search)
+            | Q(phone__icontains=search)
+        )
+
+    paginator = StandardResultsSetPagination()
+    result_page = paginator.paginate_queryset(customers, request)
+    serializer = GetCustomerSerializer(result_page, many=True)
+
+    # Summary stats
+    total_customers = Customer.objects.count()
+    active_customers = (
+        Customer.objects.annotate(order_count=Count("orders"))
+        .filter(order_count__gt=0)
+        .count()
+    )
+
+    return paginator.get_paginated_response(
+        {
+            "customers": serializer.data,
+            "total_customers": total_customers,
+            "active_customers": active_customers,
+        }
+    )
+
+
+
+
+
+@swagger_auto_schema(
+    method="get",
+    operation_summary="Get specific customer details",
+    responses={200: GetCustomerSerializer(), 404: "Customer not found"},
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def customer_detail(request, pk):
+    """
+    Retrieve a single customer.
+    """
+    try:
+        customer = Customer.objects.get(pk=pk)
+    except Customer.DoesNotExist:
+        return Response({"error": "Customer not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = GetCustomerSerializer(customer)
+    return Response(serializer.data)
+
+
+
+@swagger_auto_schema(
+    method="post",
+    operation_summary="Create a new customer",
+    request_body=GetCustomerSerializer,
+    responses={201: GetCustomerSerializer(), 400: "Validation error"},
+)
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def customer_create(request):
+    """
+    Create a new customer.
+    """
+    serializer = GetCustomerSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+
+@swagger_auto_schema(
+    method="put",
+    operation_summary="Update customer details",
+    request_body=GetCustomerSerializer,
+    responses={200: GetCustomerSerializer(), 400: "Validation error", 404: "Customer not found"},
+)
+@swagger_auto_schema(
+    method="patch",
+    operation_summary="Update customer details",
+    request_body=GetCustomerSerializer,
+    responses={200: GetCustomerSerializer(), 400: "Validation error", 404: "Customer not found"},
+)
+@api_view(["PUT", "PATCH"])
+@permission_classes([AllowAny])
+def customer_update(request, pk):
+    """
+    Update customer details.
+    """
+    try:
+        customer = Customer.objects.get(pk=pk)
+    except Customer.DoesNotExist:
+        return Response({"error": "Customer not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = GetCustomerSerializer(customer, data=request.data, partial=True)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+
+
+@swagger_auto_schema(
+    method="delete",
+    operation_summary="Delete a customer",
+    responses={204: "Customer deleted successfully", 404: "Customer not found"},
+)
+@api_view(["DELETE"])
+@permission_classes([AllowAny])
+def customer_delete(request, pk):
+    """
+    Delete a customer.
+    """
+    try:
+        customer = Customer.objects.get(pk=pk)
+    except Customer.DoesNotExist:
+        return Response({"error": "Customer not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    customer.delete()
+    return Response({"message": "Customer deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+
+
+
+
+
+@swagger_auto_schema(
+    method="get",
+    operation_summary="Get dashboard statistics",
+    operation_description="Returns overall dashboard stats including sales, customers, events, orders, top package, and recent orders.",
+    responses={
+        200: openapi.Schema(
+            type=openapi.TYPE_OBJECT,
+            properties={
+                "total_sales": openapi.Schema(type=openapi.TYPE_NUMBER, description="Total sales amount"),
+                "total_customers": openapi.Schema(type=openapi.TYPE_INTEGER, description="Total customers"),
+                "active_customers": openapi.Schema(type=openapi.TYPE_INTEGER, description="Customers who placed at least 1 order"),
+                "total_events": openapi.Schema(type=openapi.TYPE_INTEGER, description="Total number of events"),
+                "total_orders": openapi.Schema(type=openapi.TYPE_INTEGER, description="Total number of orders"),
+                "total_packages": openapi.Schema(type=openapi.TYPE_INTEGER, description="Total number of packages"),
+                "top_package": openapi.Schema(
+                    type=openapi.TYPE_OBJECT,
+                    description="Most frequently ordered package",
+                    properties={
+                        "package__package_name": openapi.Schema(type=openapi.TYPE_STRING),
+                        "total_quantity": openapi.Schema(type=openapi.TYPE_INTEGER),
+                    },
+                ),
+                "recent_orders": openapi.Schema(
+                    type=openapi.TYPE_ARRAY,
+                    items=openapi.Items(
+                        type=openapi.TYPE_OBJECT,
+                        properties={
+                            "order_id": openapi.Schema(type=openapi.TYPE_STRING),
+                            "customer__name": openapi.Schema(type=openapi.TYPE_STRING),
+                            "total_amount": openapi.Schema(type=openapi.TYPE_NUMBER),
+                            "created_at": openapi.Schema(type=openapi.TYPE_STRING, format="date-time"),
+                        },
+                    ),
+                ),
+            },
+        )
+    },
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def dashboard_data(request):
+    """
+    Dashboard stats including sales, customers, events, and orders.
+    """
+    total_sales = EventOrder.objects.aggregate(total=Sum("total_amount"))["total"] or 0
+    total_customers = Customer.objects.count()
+    active_customers = (
+        Customer.objects.annotate(order_count=Count("orders"))
+        .filter(order_count__gt=0)
+        .count()
+    )
+    total_events = Event.objects.count()
+    total_orders = EventOrder.objects.count()
+    total_packages = EventPackage.objects.count()
+
+    # Top ordered package
+    top_package = (
+        EventOrderItem.objects.values("package__package_name")
+        .annotate(total_quantity=Sum("quantity"))
+        .order_by("-total_quantity")
+        .first()
+    )
+
+    # Recent 5 orders
+    recent_orders = (
+        EventOrder.objects.select_related("customer")
+        .order_by("-created_at")[:5]
+        .values("order_id", "customer__name", "total_amount", "created_at")
+    )
+
+    data = {
+        "total_sales": total_sales,
+        "total_customers": total_customers,
+        "active_customers": active_customers,
+        "total_events": total_events,
+        "total_orders": total_orders,
+        "total_packages": total_packages,
+        "top_package": top_package,
+        "recent_orders": list(recent_orders),
+    }
+
+    return Response(data)
+
+
+
+
+
+
+@swagger_auto_schema(
+    method="get",
+    operation_summary="List all promo codes",
+    responses={200: PromoCodeSerializer(many=True)},
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def promocode_list(request):
+    promocodes = PromoCode.objects.all().order_by("-valid_until")
+    serializer = PromoCodeSerializer(promocodes, many=True)
+    return Response(serializer.data)
+
+
+@swagger_auto_schema(
+    method="get",
+    operation_summary="Retrieve promo code details",
+    responses={200: PromoCodeSerializer(), 404: "Not Found"},
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def promocode_detail(request, pk):
+    try:
+        promocode = PromoCode.objects.get(pk=pk)
+    except PromoCode.DoesNotExist:
+        return Response({"error": "PromoCode not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = PromoCodeSerializer(promocode)
+    return Response(serializer.data)
+
+
+@swagger_auto_schema(
+    method="post",
+    operation_summary="Create a new promo code",
+    request_body=PromoCodeSerializer,
+    responses={201: PromoCodeSerializer(), 400: "Validation Error"},
+)
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def promocode_create(request):
+    serializer = PromoCodeSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@swagger_auto_schema(
+    method="put",
+    operation_summary="Update a promo code",
+    request_body=PromoCodeSerializer,
+    responses={200: PromoCodeSerializer(), 400: "Validation Error", 404: "Not Found"},
+)
+@swagger_auto_schema(
+    method="patch",
+    operation_summary="Partially update a promo code",
+    request_body=PromoCodeSerializer,
+    responses={200: PromoCodeSerializer(), 400: "Validation Error", 404: "Not Found"},
+)
+@api_view(["PUT", "PATCH"])
+@permission_classes([AllowAny])
+def promocode_update(request, pk):
+    try:
+        promocode = PromoCode.objects.get(pk=pk)
+    except PromoCode.DoesNotExist:
+        return Response({"error": "PromoCode not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = PromoCodeSerializer(promocode, data=request.data, partial=True)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@swagger_auto_schema(
+    method="delete",
+    operation_summary="Delete a promo code",
+    responses={204: "Deleted", 404: "Not Found"},
+)
+@api_view(["DELETE"])
+@permission_classes([AllowAny])
+def promocode_delete(request, pk):
+    try:
+        promocode = PromoCode.objects.get(pk=pk)
+    except PromoCode.DoesNotExist:
+        return Response({"error": "PromoCode not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    promocode.delete()
+    return Response({"message": "PromoCode deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+
+
+
+
+
+
+@swagger_auto_schema(
+    method="get",
+    operation_summary="Event-wise Reporting",
+    manual_parameters=[
+        openapi.Parameter("event_id", openapi.IN_QUERY, description="Filter by event ID", type=openapi.TYPE_INTEGER)
+    ],
+    responses={200: EventReportSerializer(many=True)},
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def event_report(request):
+    """
+    Event-wise reporting with guest count, revenue, and RSVP summary.
+    """
+    event_id = request.GET.get("event_id")
+
+    events = Event.objects.all()
+    if event_id:
+        events = events.filter(id=event_id)
+
+    reports = []
+    for event in events:
+        items = EventOrderItem.objects.filter(package__events=event)
+
+        total_guests = items.aggregate(total=Sum("quantity"))["total"] or 0
+        total_revenue = items.aggregate(total=Sum("total_price"))["total"] or 0
+
+        rsvp_summary = {
+            "confirmed": items.filter(rsvp_status="confirmed").aggregate(total=Sum("quantity"))["total"] or 0,
+            "pending": items.filter(rsvp_status="pending").aggregate(total=Sum("quantity"))["total"] or 0,
+            "cancelled": items.filter(rsvp_status="cancelled").aggregate(total=Sum("quantity"))["total"] or 0,
+        }
+
+        reports.append({
+            "id": event.id,
+            "event_name": event.event_name,
+            "event_date": event.event_date,
+            "total_guests": total_guests,
+            "total_revenue": total_revenue,
+            "rsvp_summary": rsvp_summary,
+        })
+
+    return Response(reports)
+
+
+
+
+
+# Create Contact Detail
+@swagger_auto_schema(
+    method="post",
+    request_body=ContactDetailSerializer,
+    responses={201: ContactDetailSerializer, 400: "Validation Error"},
+    operation_description="Create a new Contact Detail entry."
+)
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def create_contact(request):
+    serializer = ContactDetailSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# List Contact Details
+@swagger_auto_schema(
+    method="get",
+    responses={200: ContactDetailSerializer(many=True)},
+    operation_description="List all Contact Detail entries."
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def list_contacts(request):
+    contacts = ContactDetail.objects.all()
+    serializer = ContactDetailSerializer(contacts, many=True)
+    return Response(serializer.data)
+
+
+# Retrieve a Contact Detail
+@swagger_auto_schema(
+    method="get",
+    manual_parameters=[openapi.Parameter("pk", openapi.IN_PATH, description="Contact ID", type=openapi.TYPE_INTEGER)],
+    responses={200: ContactDetailSerializer, 404: "Not Found"},
+    operation_description="Retrieve a single Contact Detail by ID."
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def get_contact(request, pk):
+    try:
+        contact = ContactDetail.objects.get(pk=pk)
+    except ContactDetail.DoesNotExist:
+        return Response({"error": "Contact not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = ContactDetailSerializer(contact)
+    return Response(serializer.data)
+
+
+# Update a Contact Detail
+@swagger_auto_schema(
+    method="put",
+    request_body=ContactDetailSerializer,
+    responses={200: ContactDetailSerializer, 400: "Validation Error", 404: "Not Found"},
+    operation_description="Update an existing Contact Detail."
+)
+@swagger_auto_schema(
+    method="patch",
+    request_body=ContactDetailSerializer,
+    responses={200: ContactDetailSerializer, 400: "Validation Error", 404: "Not Found"},
+    operation_description="Partially update an existing Contact Detail."
+)
+@api_view(["PUT", "PATCH"])
+@permission_classes([AllowAny])
+def update_contact(request, pk):
+    try:
+        contact = ContactDetail.objects.get(pk=pk)
+    except ContactDetail.DoesNotExist:
+        return Response({"error": "Contact not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = ContactDetailSerializer(contact, data=request.data, partial=True)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# Delete a Contact Detail
+@swagger_auto_schema(
+    method="delete",
+    manual_parameters=[openapi.Parameter("pk", openapi.IN_PATH, description="Contact ID", type=openapi.TYPE_INTEGER)],
+    responses={204: "Deleted", 404: "Not Found"},
+    operation_description="Delete a Contact Detail by ID."
+)
+@api_view(["DELETE"])
+@permission_classes([AllowAny])
+def delete_contact(request, pk):
+    try:
+        contact = ContactDetail.objects.get(pk=pk)
+    except ContactDetail.DoesNotExist:
+        return Response({"error": "Contact not found"}, status=status.HTTP_404_NOT_FOUND)
+
+    contact.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+

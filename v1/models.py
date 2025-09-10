@@ -41,51 +41,45 @@ from django.db import models
 
 class EventDetail(models.Model):
     # Venue Info
-    venue_name = models.CharField(max_length=255)
-    venue_detail = models.TextField(blank=True, null=True)
+    venue_address = models.CharField(max_length=255)
     venue_description = models.TextField(blank=True, null=True)
 
-    # Date Info
-    event_date = models.DateField()
-    date_description = models.TextField(blank=True, null=True)
-
     # Time Info
-    guest_arrival_time = models.TimeField()
-    program_begins_time = models.TimeField()
-    event_concludes_time = models.TimeField()
-
-    # Dress Code
-    dress_code = models.CharField(max_length=255, blank=True, null=True)
-
-    # Inclusions (list of strings)
-    inclusions = models.JSONField(default=list, blank=True)
+    guest_arrival_time = models.CharField(max_length=100)   # store as "5:30 PM"
+    program_begins_time = models.CharField(max_length=100)
+    event_concludes_time = models.CharField(max_length=100)
 
     def __str__(self):
-        return f"EventDetail for {self.venue_name} on {self.event_date}"
+        return f"Event at {self.venue_address}"
 
 
 class EventPackage(models.Model):
-    package_name = models.CharField(max_length=255)
-    package_features = models.JSONField(default=list, blank=True)
-    package_description = models.TextField(blank=True, null=True)
-    package_price = models.DecimalField(max_digits=10, decimal_places=2)
+    event = models.ForeignKey("Event", related_name="plans", on_delete=models.CASCADE)
+    plan_type = models.CharField(max_length=255)          # planType
+    plan_image = models.URLField(blank=True, null=True)   # planImage
+    description = models.JSONField(default=list, blank=True)  # list of strings
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    pricing_type = models.CharField(max_length=255)       # pricingType
+    label = models.CharField(max_length=255, blank=True, null=True)  # label
 
     def __str__(self):
-        return self.package_name
+        return f"{self.plan_type} ({self.event.event_name})"
+
 
 
 class Event(models.Model):
     event_name = models.CharField(max_length=255)
-    event_date = models.DateField()
-    cover_image = models.ImageField(upload_to="events/covers/", blank=True, null=True)
+    event_date = models.CharField(max_length=255)  # storing formatted string like "Saturday, September 14, 2025"
+    cover_image = models.URLField(blank=True, null=True)  # heroImage as URL
     description = models.TextField(blank=True, null=True)
 
-    detail = models.ForeignKey(
-        EventDetail, related_name="events", on_delete=models.CASCADE
+    detail = models.OneToOneField(
+        "EventDetail", related_name="event", on_delete=models.CASCADE
     )
-    package = models.ForeignKey(
-        EventPackage, related_name="events", on_delete=models.CASCADE
-    )
+
+    dress_code = models.TextField(blank=True, null=True)
+    inclusions = models.JSONField(default=list, blank=True)
+    gallery_images = models.JSONField(default=list, blank=True)
 
     def __str__(self):
         return self.event_name
@@ -116,11 +110,64 @@ class EventOrder(models.Model):
         return f"Order {self.order_id} - {self.customer.email}"
 
 class EventOrderItem(models.Model):
+    RSVP_CHOICES = [
+        ("confirmed", "Confirmed"),
+        ("pending", "Pending"),
+        ("cancelled", "Cancelled"),
+    ]
+
     order = models.ForeignKey(EventOrder, on_delete=models.CASCADE, related_name="items")
     package = models.ForeignKey(EventPackage, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
     price = models.DecimalField(max_digits=12, decimal_places=2)
     total_price = models.DecimalField(max_digits=12, decimal_places=2)
+    rsvp_status = models.CharField(
+        max_length=20, choices=RSVP_CHOICES, default="pending"
+    )
 
     def __str__(self):
         return f"{self.package} x {self.quantity}"
+
+
+class PromoCode(models.Model):
+    code = models.CharField(max_length=50, unique=True)
+    description = models.TextField(blank=True, null=True)
+    discount_percent = models.DecimalField(max_digits=5, decimal_places=2, default=0)  # % discount
+    max_discount_amount = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
+    valid_from = models.DateTimeField(default=timezone.now)
+    valid_until = models.DateTimeField()
+    is_active = models.BooleanField(default=True)
+    usage_limit = models.PositiveIntegerField(default=0, help_text="0 means unlimited")
+    usage_count = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.code} ({'Active' if self.is_active else 'Inactive'})"
+
+    def is_valid(self):
+        now = timezone.now()
+        if not self.is_active:
+            return False
+        if self.valid_from and now < self.valid_from:
+            return False
+        if self.valid_until and now > self.valid_until:
+            return False
+        if self.usage_limit > 0 and self.usage_count >= self.usage_limit:
+            return False
+        return True
+    
+
+
+class ContactDetail(models.Model):
+    name = models.CharField(max_length=255)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    inquiry_type = models.CharField(max_length=100, blank=True, null=True)
+    budget = models.CharField(max_length=100, blank=True, null=True)
+    event_date = models.DateField(blank=True, null=True)
+    guest_count = models.PositiveIntegerField(blank=True, null=True)
+    byg_space = models.CharField(max_length=255, blank=True, null=True)
+    event_vision = models.TextField(blank=True, null=True)
+    privacy_consent = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f"{self.name} - {self.email}"
