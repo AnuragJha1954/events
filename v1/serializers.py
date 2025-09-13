@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Venue, VenueDetail, VenueCard, Event, EventDetail, EventPackage, EventOrder, EventOrderItem, Customer, PromoCode,ContactDetail
+from .models import Venue, VenueDetail, VenueCard, Event, EventDetail, EventPackage, EventOrder, EventOrderItem, Customer, PromoCode,ContactDetail,EventGalleryImage
 
 
 
@@ -91,9 +91,18 @@ class VenueSerializer(serializers.ModelSerializer):
 
 
 # -------- Event Serializers --------
+
+class EventGalleryImageSerializer(serializers.ModelSerializer):
+    image = serializers.ImageField()
+
+    class Meta:
+        model = EventGalleryImage
+        fields = ["id", "image"]
+
+
 class EventPackageSerializer(serializers.ModelSerializer):
     planType = serializers.CharField(source="plan_type")
-    planImage = serializers.URLField(source="plan_image", required=False, allow_null=True)
+    planImage = serializers.ImageField(source="plan_image", required=False, allow_null=True)
     description = serializers.JSONField()
     price = serializers.DecimalField(max_digits=10, decimal_places=2)
     pricingType = serializers.CharField(source="pricing_type")
@@ -113,12 +122,12 @@ class EventDetailSerializer(serializers.ModelSerializer):
 
 class EventSerializer(serializers.ModelSerializer):
     # Existing mappings
-    heroImage = serializers.URLField(source="cover_image", required=False)
+    heroImage = serializers.ImageField(source="cover_image", required=False)
     eventName = serializers.CharField(source="event_name")
     date = serializers.CharField(source="event_date")
     dressCode = serializers.CharField(source="dress_code", required=False, allow_blank=True)
     inclusions = serializers.JSONField(required=False)
-    galleryImages = serializers.JSONField(source="gallery_images", required=False)
+    galleryImages = EventGalleryImageSerializer(many=True, read_only=True)
 
     venue = serializers.SerializerMethodField()
     time = serializers.SerializerMethodField()

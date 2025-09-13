@@ -8,7 +8,7 @@ from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
 from django.core.mail import send_mail
 from django.conf import settings
-from .models import Venue, Event, EventDetail, EventPackage,VenueCard,VenueDetail, Customer, EventOrderItem, EventOrder, PromoCode,ContactDetail
+from .models import Venue, Event, EventDetail, EventPackage,VenueCard,VenueDetail, Customer, EventOrderItem, EventOrder, PromoCode,ContactDetail,EventGalleryImage
 from .serializers import VenueSerializer, EventSerializer, EventOrderCreateSerializer, EventOrderSerializer, GetCustomerSerializer, PromoCodeSerializer,EventReportSerializer,EventPackageSerializer,ContactDetailSerializer
 from django.db.models import Count, Q, Sum
 from rest_framework.pagination import PageNumberPagination
@@ -155,7 +155,13 @@ def delete_venue(request, venue_id):
 def create_event(request):
     serializer = EventSerializer(data=request.data)
     if serializer.is_valid():
-        serializer.save()
+        event = serializer.save()
+        
+         # Handle gallery images
+        gallery_files = request.FILES.getlist("galleryImages")
+        for file in gallery_files:
+            EventGalleryImage.objects.create(event=event, image=file)
+        
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -205,10 +211,29 @@ def update_event(request, pk):
     except Event.DoesNotExist:
         return Response({"error": "Event not found"}, status=status.HTTP_404_NOT_FOUND)
 
-    serializer = EventSerializer(event, data=request.data, partial=True)
+    serializer = EventSerializer(event, data=request.data, partial=True, context={"request": request})
     if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data)
+        event = serializer.save()
+
+        # ✅ Add new gallery images
+        gallery_files = request.FILES.getlist("galleryImages")
+        for file in gallery_files:
+            EventGalleryImage.objects.create(event=event, image=file)
+
+        # ✅ Remove selected gallery images
+        remove_ids = request.data.get("removeGalleryIds", [])
+        if isinstance(remove_ids, str):
+            # In case frontend sends it as JSON string
+            import json
+            try:
+                remove_ids = json.loads(remove_ids)
+            except Exception:
+                remove_ids = []
+        if isinstance(remove_ids, list):
+            EventGalleryImage.objects.filter(event=event, id__in=remove_ids).delete()
+
+        return Response(EventSerializer(event, context={"request": request}).data)
+
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 

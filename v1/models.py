@@ -55,12 +55,12 @@ class EventDetail(models.Model):
 
 class EventPackage(models.Model):
     event = models.ForeignKey("Event", related_name="plans", on_delete=models.CASCADE)
-    plan_type = models.CharField(max_length=255)          # planType
-    plan_image = models.URLField(blank=True, null=True)   # planImage
-    description = models.JSONField(default=list, blank=True)  # list of strings
+    plan_type = models.CharField(max_length=255)          
+    plan_image = models.ImageField(upload_to="event/packages/", blank=True, null=True)  
+    description = models.JSONField(default=list, blank=True)  
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    pricing_type = models.CharField(max_length=255)       # pricingType
-    label = models.CharField(max_length=255, blank=True, null=True)  # label
+    pricing_type = models.CharField(max_length=255)       
+    label = models.CharField(max_length=255, blank=True, null=True)  
 
     def __str__(self):
         return f"{self.plan_type} ({self.event.event_name})"
@@ -69,8 +69,8 @@ class EventPackage(models.Model):
 
 class Event(models.Model):
     event_name = models.CharField(max_length=255)
-    event_date = models.CharField(max_length=255)  # storing formatted string like "Saturday, September 14, 2025"
-    cover_image = models.URLField(blank=True, null=True)  # heroImage as URL
+    event_date = models.CharField(max_length=255)  # "Saturday, September 14, 2025"
+    cover_image = models.ImageField(upload_to="event/covers/", blank=True, null=True)  
     description = models.TextField(blank=True, null=True)
 
     detail = models.OneToOneField(
@@ -79,11 +79,16 @@ class Event(models.Model):
 
     dress_code = models.TextField(blank=True, null=True)
     inclusions = models.JSONField(default=list, blank=True)
-    gallery_images = models.JSONField(default=list, blank=True)
 
     def __str__(self):
         return self.event_name
 
+class EventGalleryImage(models.Model):
+    event = models.ForeignKey(Event, related_name="gallery_images", on_delete=models.CASCADE)
+    image = models.ImageField(upload_to="event/gallery/")
+
+    def __str__(self):
+        return f"Gallery Image for {self.event.event_name}"
 
 def generate_order_id():
     letters = ''.join(random.choices(string.ascii_uppercase, k=5))
