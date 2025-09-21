@@ -6,88 +6,81 @@ from .models import Venue, VenueDetail, VenueCard, Event, EventDetail, EventPack
 # -------- Venue Serializers --------
 class VenueCardSerializer(serializers.ModelSerializer):
     cover_image = serializers.SerializerMethodField()
+    id = serializers.IntegerField(read_only=True)  # Add ID
 
     class Meta:
         model = VenueCard
         fields = ["id", "title", "subtitle", "description", "cover_image"]
-
+        
     def get_cover_image(self, obj):
         request = self.context.get("request")
         if obj.cover_image and request:
             return request.build_absolute_uri(obj.cover_image.url)
+        elif obj.cover_image:
+            return obj.cover_image.url
         return None
 
 
 class VenueDetailSerializer(serializers.ModelSerializer):
-    cover_image = serializers.SerializerMethodField()
     cards = VenueCardSerializer(many=True, required=False)
+    cover_image = serializers.SerializerMethodField()
+    id = serializers.IntegerField(read_only=True)  # Add ID
 
     class Meta:
         model = VenueDetail
         fields = ["id", "cover_image", "subtitle", "description", "why_choose_us", "cards"]
-
+        
     def get_cover_image(self, obj):
         request = self.context.get("request")
         if obj.cover_image and request:
             return request.build_absolute_uri(obj.cover_image.url)
+        elif obj.cover_image:
+            return obj.cover_image.url
         return None
-
-    def create(self, validated_data):
-        cards_data = validated_data.pop("cards", [])
-        detail = VenueDetail.objects.create(**validated_data)
-        for card_data in cards_data:
-            VenueCard.objects.create(venue_detail=detail, **card_data)
-        return detail
-
-    def update(self, instance, validated_data):
-        cards_data = validated_data.pop("cards", [])
-
-        for attr, value in validated_data.items():
-            setattr(instance, attr, value)
-        instance.save()
-
-        instance.cards.all().delete()
-        for card_data in cards_data:
-            VenueCard.objects.create(venue_detail=instance, **card_data)
-
-        return instance
 
 
 class VenueSerializer(serializers.ModelSerializer):
-    cover_image = serializers.SerializerMethodField()
     detail = VenueDetailSerializer()
+    cover_image = serializers.SerializerMethodField()
+    id = serializers.IntegerField(read_only=True)  # Add ID
 
     class Meta:
         model = Venue
         fields = ["id", "name", "cover_image", "detail"]
 
+    def create(self, validated_data):
+        detail_data = validated_data.pop("detail")
+        cards_data = detail_data.pop("cards", [])
+
+        request = self.context.get("request")
+
+        # VenueDetail image
+        if request and 'detail_cover_image' in request.FILES:
+            detail_data['cover_image'] = request.FILES['detail_cover_image']
+
+        venue_detail = VenueDetail.objects.create(**detail_data)
+
+        # VenueCard images
+        for i, card in enumerate(cards_data):
+            if request and f'card_{i}_cover_image' in request.FILES:
+                card['cover_image'] = request.FILES[f'card_{i}_cover_image']
+            VenueCard.objects.create(venue_detail=venue_detail, **card)
+
+        # Venue image
+        if request and 'cover_image' in request.FILES:
+            validated_data['cover_image'] = request.FILES['cover_image']
+
+        venue = Venue.objects.create(detail=venue_detail, **validated_data)
+        return venue
+    
     def get_cover_image(self, obj):
         request = self.context.get("request")
         if obj.cover_image and request:
             return request.build_absolute_uri(obj.cover_image.url)
+        elif obj.cover_image:
+            return obj.cover_image.url
         return None
 
-    def create(self, validated_data):
-        detail_data = validated_data.pop("detail")
-        detail_serializer = VenueDetailSerializer(data=detail_data)
-        detail_serializer.is_valid(raise_exception=True)
-        detail = detail_serializer.save()
-        venue = Venue.objects.create(detail=detail, **validated_data)
-        return venue
-
-    def update(self, instance, validated_data):
-        detail_data = validated_data.pop("detail", None)
-
-        for attr, value in validated_data.items():
-            setattr(instance, attr, value)
-        instance.save()
-
-        if detail_data:
-            detail_serializer = VenueDetailSerializer(instance.detail, data=detail_data)
-            detail_serializer.is_valid(raise_exception=True)
-            detail_serializer.save()
-
-        return instance
 
 
 # -------- Event Serializers --------
@@ -98,6 +91,15 @@ class EventGalleryImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = EventGalleryImage
         fields = ["id", "image"]
+        
+    def get_image(self, obj):
+        request = self.context.get("request")
+        if obj.image and request:
+            return request.build_absolute_uri(obj.image.url)
+        elif obj.image:
+            return obj.image.url
+        return None
+
 
 
 class EventPackageSerializer(serializers.ModelSerializer):
@@ -107,10 +109,19 @@ class EventPackageSerializer(serializers.ModelSerializer):
     price = serializers.DecimalField(max_digits=10, decimal_places=2)
     pricingType = serializers.CharField(source="pricing_type")
     label = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    id = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = EventPackage
-        fields = ["planType", "planImage", "description", "price", "pricingType", "label"]
+        fields = ["id","planType", "planImage", "description", "price", "pricingType", "label"]
+    
+    def get_planImage(self, obj):
+        request = self.context.get("request")
+        if obj.plan_image and request:
+            return request.build_absolute_uri(obj.plan_image.url)
+        elif obj.plan_image:
+            return obj.plan_image.url
+        return None
 
 
 
@@ -118,6 +129,7 @@ class EventDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = EventDetail
         fields = ["venue_address", "venue_description", "guest_arrival_time", "program_begins_time", "event_concludes_time"]
+    
 
 
 class EventSerializer(serializers.ModelSerializer):
@@ -249,7 +261,14 @@ class EventSerializer(serializers.ModelSerializer):
                 )
 
         return instance
-
+    
+    def get_heroImage(self, obj):
+        request = self.context.get("request")
+        if obj.cover_image and request:
+            return request.build_absolute_uri(obj.cover_image.url)
+        elif obj.cover_image:
+            return obj.cover_image.url
+        return None
 
 
 
@@ -279,12 +298,15 @@ class EventOrderCreateSerializer(serializers.Serializer):
             child=serializers.IntegerField(),
         )
     )
+    number_of_people = serializers.IntegerField(min_value=1, required=True)
+    payment_id = serializers.CharField(required=False, allow_blank=True)
+    payment_status = serializers.ChoiceField(
+        choices=[("pending","Pending"), ("success","Success"), ("failed","Failed")],
+        default="pending",
+        required=False
+    )
+    promo_code = serializers.CharField(required=False, allow_blank=True)
 
-    def validate_items(self, value):
-        for item in value:
-            if "package" not in item or "quantity" not in item:
-                raise serializers.ValidationError("Each item must contain package and quantity")
-        return value
 
 
 class GetCustomerSerializer(serializers.ModelSerializer):

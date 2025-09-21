@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "627bbe49-4204-47e0-8185-943319479c9c",
+		"_postman_id": "e86d743a-9367-4d7b-9f44-37273f5930b4",
 		"name": "Events API",
 		"description": "Comprehensive API documentation for the Events project.\n\nContact Support:\n Email: work.threepointdev@gmail.com",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
@@ -29,7 +29,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\n  \"email\": \"FDdZubTEaKhn42@waVohiMyzjkNGCkqYsyYTXNwDQfa.zhi\",\n  \"password\": \"string\"\n}",
+									"raw": "{\n  \"email\": \"kbng5kf@MDabm.ikaj\",\n  \"password\": \"string\"\n}",
 									"options": {
 										"raw": {
 											"headerFamily": "json",
@@ -72,7 +72,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"email\": \"FDdZubTEaKhn42@waVohiMyzjkNGCkqYsyYTXNwDQfa.zhi\",\n  \"password\": \"string\"\n}",
+											"raw": "{\n  \"email\": \"kbng5kf@MDabm.ikaj\",\n  \"password\": \"string\"\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -121,7 +121,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"email\": \"FDdZubTEaKhn42@waVohiMyzjkNGCkqYsyYTXNwDQfa.zhi\",\n  \"password\": \"string\"\n}",
+											"raw": "{\n  \"email\": \"kbng5kf@MDabm.ikaj\",\n  \"password\": \"string\"\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -158,13 +158,13 @@
 			"name": "v1",
 			"item": [
 				{
-					"name": "events",
+					"name": "contacts",
 					"item": [
 						{
 							"name": "create",
 							"item": [
 								{
-									"name": "Create Event",
+									"name": "v1 contacts create create",
 									"request": {
 										"method": "POST",
 										"header": [
@@ -179,7 +179,7 @@
 										],
 										"body": {
 											"mode": "raw",
-											"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+											"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
 											"options": {
 												"raw": {
 													"headerFamily": "json",
@@ -188,18 +188,18 @@
 											}
 										},
 										"url": {
-											"raw": "{{baseUrl}}/v1/events/create/",
+											"raw": "{{baseUrl}}/v1/contacts/create/",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"v1",
-												"events",
+												"contacts",
 												"create",
 												""
 											]
 										},
-										"description": "Create a new event with details and packages"
+										"description": "Create a new Contact Detail entry."
 									},
 									"response": [
 										{
@@ -223,7 +223,1904 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+													"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"name\": \"string\",\n  \"email\": \"2aps4rapm99u@fKQyMlUKqKOFNYiHVVQsTwvBHbymQOWV.mtcv\",\n  \"phone\": \"string\",\n  \"id\": 867,\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1958-02-13\",\n  \"guest_count\": 5085,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}"
+										},
+										{
+											"name": "Validation Error",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "v1 contacts delete delete",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/:id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														":id",
+														"delete",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														},
+														{
+															"key": "pk",
+															"value": "2754",
+															"description": "(Required) Contact ID"
+														}
+													]
+												},
+												"description": "Delete a Contact Detail by ID."
+											},
+											"response": [
+												{
+													"name": "Deleted",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "No Content",
+													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "update",
+									"item": [
+										{
+											"name": "v1 contacts update update",
+											"request": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Update an existing Contact Detail."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"name\": \"string\",\n  \"email\": \"2aps4rapm99u@fKQyMlUKqKOFNYiHVVQsTwvBHbymQOWV.mtcv\",\n  \"phone\": \"string\",\n  \"id\": 867,\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1958-02-13\",\n  \"guest_count\": 5085,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}"
+												},
+												{
+													"name": "Validation Error",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										},
+										{
+											"name": "v1 contacts update partial update",
+											"request": {
+												"method": "PATCH",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Partially update an existing Contact Detail."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"name\": \"string\",\n  \"email\": \"2aps4rapm99u@fKQyMlUKqKOFNYiHVVQsTwvBHbymQOWV.mtcv\",\n  \"phone\": \"string\",\n  \"id\": 867,\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1958-02-13\",\n  \"guest_count\": 5085,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}"
+												},
+												{
+													"name": "Validation Error",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"name\": \"string\",\n  \"email\": \"X44wIt@AGzHgaIh.iq\",\n  \"phone\": \"string\",\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1987-08-18\",\n  \"guest_count\": 5712,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/contacts/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"contacts",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "v1 contacts read",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/contacts/:id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"contacts",
+												":id",
+												""
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "string",
+													"description": "(Required) "
+												},
+												{
+													"key": "pk",
+													"value": "2754",
+													"description": "(Required) Contact ID"
+												}
+											]
+										},
+										"description": "Retrieve a single Contact Detail by ID."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"name\": \"string\",\n  \"email\": \"2aps4rapm99u@fKQyMlUKqKOFNYiHVVQsTwvBHbymQOWV.mtcv\",\n  \"phone\": \"string\",\n  \"id\": 867,\n  \"inquiry_type\": \"string\",\n  \"budget\": \"string\",\n  \"event_date\": \"1958-02-13\",\n  \"guest_count\": 5085,\n  \"byg_space\": \"string\",\n  \"event_vision\": \"string\",\n  \"privacy_consent\": true\n}"
+										},
+										{
+											"name": "Not Found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/contacts/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"contacts",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "v1 contacts list",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/contacts/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"contacts",
+										""
+									]
+								},
+								"description": "List all Contact Detail entries."
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/contacts/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"contacts",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n  {\n    \"name\": \"string\",\n    \"email\": \"2cQ5XMo@LuZEGPRNiRpDIHhUWpHAjbK.xhwd\",\n    \"phone\": \"string\",\n    \"id\": 3068,\n    \"inquiry_type\": \"string\",\n    \"budget\": \"string\",\n    \"event_date\": \"1952-02-18\",\n    \"guest_count\": 5927,\n    \"byg_space\": \"string\",\n    \"event_vision\": \"string\",\n    \"privacy_consent\": true\n  },\n  {\n    \"name\": \"string\",\n    \"email\": \"HqCr@wjDakchpgPraKu.gc\",\n    \"phone\": \"string\",\n    \"id\": 8444,\n    \"inquiry_type\": \"string\",\n    \"budget\": \"string\",\n    \"event_date\": \"2003-09-17\",\n    \"guest_count\": 3279,\n    \"byg_space\": \"string\",\n    \"event_vision\": \"string\",\n    \"privacy_consent\": false\n  }\n]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "customers",
+					"item": [
+						{
+							"name": "create",
+							"item": [
+								{
+									"name": "Create a new customer",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/v1/customers/create/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"customers",
+												"create",
+												""
+											]
+										},
+										"description": "Create a new customer."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"email\": \"qshjR09FSA3hwx@LwoCDjOj.la\",\n  \"id\": 5986,\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\",\n  \"created_at\": \"2020-02-05T03:07:14.936Z\",\n  \"total_orders\": \"string\"\n}"
+										},
+										{
+											"name": "Validation error",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "Delete a customer",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/:id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														":id",
+														"delete",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Delete a customer."
+											},
+											"response": [
+												{
+													"name": "Customer deleted successfully",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "No Content",
+													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Customer not found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "update",
+									"item": [
+										{
+											"name": "Update customer details",
+											"request": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Update customer details."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"email\": \"qshjR09FSA3hwx@LwoCDjOj.la\",\n  \"id\": 5986,\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\",\n  \"created_at\": \"2020-02-05T03:07:14.936Z\",\n  \"total_orders\": \"string\"\n}"
+												},
+												{
+													"name": "Validation error",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Customer not found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										},
+										{
+											"name": "Update customer details",
+											"request": {
+												"method": "PATCH",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Update customer details."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"email\": \"qshjR09FSA3hwx@LwoCDjOj.la\",\n  \"id\": 5986,\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\",\n  \"created_at\": \"2020-02-05T03:07:14.936Z\",\n  \"total_orders\": \"string\"\n}"
+												},
+												{
+													"name": "Validation error",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Customer not found",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"email\": \"gK1x@CzLpnvRtElDPeCelrcVHJNkaHfth.hcs\",\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/customers/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"customers",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Get specific customer details",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/customers/:id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"customers",
+												":id",
+												""
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "string",
+													"description": "(Required) "
+												}
+											]
+										},
+										"description": "Retrieve a single customer."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"email\": \"qshjR09FSA3hwx@LwoCDjOj.la\",\n  \"id\": 5986,\n  \"name\": \"string\",\n  \"phone\": \"string\",\n  \"address\": \"string\",\n  \"created_at\": \"2020-02-05T03:07:14.936Z\",\n  \"total_orders\": \"string\"\n}"
+										},
+										{
+											"name": "Customer not found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/customers/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"customers",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Get Customer List with Search and Pagination",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/v1/customers/?search=string&page=2754&page_size=2754",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"customers",
+										""
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": "string",
+											"description": "Search customers by name, email, or phone"
+										},
+										{
+											"key": "page",
+											"value": "2754",
+											"description": "Page number for pagination"
+										},
+										{
+											"key": "page_size",
+											"value": "2754",
+											"description": "Number of records per page"
+										}
+									]
+								},
+								"description": "List all customers with search, pagination, and summary stats."
+							},
+							"response": [
+								{
+									"name": "List of customers with summary stats",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/customers/?search=string&page=2754&page_size=2754",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"customers",
+												""
+											],
+											"query": [
+												{
+													"key": "search",
+													"value": "string",
+													"description": "Search customers by name, email, or phone"
+												},
+												{
+													"key": "page",
+													"value": "2754",
+													"description": "Page number for pagination"
+												},
+												{
+													"key": "page_size",
+													"value": "2754",
+													"description": "Number of records per page"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "text",
+									"header": [],
+									"cookie": [],
+									"body": ""
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "dashboard",
+					"item": [
+						{
+							"name": "Get dashboard statistics",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/dashboard/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"dashboard",
+										""
+									]
+								},
+								"description": "Returns overall dashboard stats including sales, customers, events, orders, top package, and recent orders."
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/dashboard/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"dashboard",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"total_sales\": 2140.90945620812,\n  \"total_customers\": 3381,\n  \"active_customers\": 6516,\n  \"total_events\": 9699,\n  \"total_orders\": 2999,\n  \"total_packages\": 9752,\n  \"top_package\": {\n    \"package__package_name\": \"string\",\n    \"total_quantity\": 30\n  },\n  \"recent_orders\": [\n    {\n      \"order_id\": \"string\",\n      \"customer__name\": \"string\",\n      \"total_amount\": 433.3572545655584,\n      \"created_at\": \"1968-08-11T06:10:52.589Z\"\n    },\n    {\n      \"order_id\": \"string\",\n      \"customer__name\": \"string\",\n      \"total_amount\": 2464.4122279737267,\n      \"created_at\": \"1982-08-25T07:58:00.927Z\"\n    }\n  ]\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "events",
+					"item": [
+						{
+							"name": "create",
+							"item": [
+								{
+									"name": "v1 events create create",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "eventName",
+													"value": "My Awesome Event",
+													"type": "text"
+												},
+												{
+													"key": "date",
+													"value": "Saturday, September 21, 2025",
+													"type": "text"
+												},
+												{
+													"key": "dressCode",
+													"value": "Formal",
+													"type": "text"
+												},
+												{
+													"key": "inclusions",
+													"value": "[\"Snacks\", \"Drinks\"]",
+													"type": "text"
+												},
+												{
+													"key": "venue",
+													"value": "{\"address\": \"123 Main St\", \"description\": \"Beautiful hall\"}",
+													"type": "text"
+												},
+												{
+													"key": "time",
+													"value": "{\"guestArrival\":\"5:30 PM\",\"programBegin\":\"6:00 PM\",\"eventConclude\":\"9:00 PM\"}",
+													"type": "text"
+												},
+												{
+													"key": "heroImage",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "galleryImages",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "galleryImages",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "plans",
+													"value": "[{\"planType\":\"Silver\",\"description\":[\"Snack\",\"Drink\"],\"price\":5000,\"pricingType\":\"Per Head\",\"label\":\"Best Value\"},{\"planType\":\"Gold\",\"description\":[\"Full Meal\",\"Drinks\"],\"price\":10000,\"pricingType\":\"Per Head\",\"label\":\"Premium\"}]",
+													"type": "text"
+												},
+												{
+													"key": "plan_0_planImage",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "plan_1_planImage",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{baseUrl}}/v1/events/create/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"events",
+												"create",
+												""
+											]
+										},
+										"description": "Create a new Event along with EventDetail."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    }\n  ]\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -254,48 +2151,98 @@
 												}
 											],
 											"cookie": [],
-											"body": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1999-05-08\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1954-03-22\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"id\": 9460,\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"id\": 9668,\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"id\": 5054,\n  \"cover_image\": \"string\",\n  \"description\": \"string\"\n}"
-										}
-									]
-								}
-							]
-						},
-						{
-							"name": "{event_id}",
-							"item": [
-								{
-									"name": "delete",
-									"item": [
+											"body": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"id\": 7980,\n  \"heroImage\": \"https://gIkUCSuUpxjmFZoWRXvKuicZ.ztpLKVKyDr8jelvLcGX\",\n  \"venue\": \"string\",\n  \"time\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"galleryImages\": [\n    {\n      \"id\": 358,\n      \"image\": \"https://oeyxedEyyToVfFEWrwChKDav.oiomF2H,UX.F+I5Q8yimluodKVormqvSPeJ60hNQPDNyHet9e9BAAtP\"\n    },\n    {\n      \"id\": 3146,\n      \"image\": \"https://CAakSrmpXLMmc.amawozlluffzuCcOFyQrBTx17cJfaorrXqbrdzDfaYbkYfdhrQcIKZU\"\n    }\n  ],\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"planImage\": \"http://CaVoZLUDXCgdbUEFLLcXADUslMMsmtOk.bbmefKIb5vPtGqt\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"planImage\": \"http://IELEIiqUnVEdvLjzzewbeNjabVXzYB.gtbRSoliZtANDyZKZRsBwvRqyf6OIp9e0uzbkmxe9cz2Z7\",\n      \"label\": \"string\"\n    }\n  ]\n}"
+										},
 										{
-											"name": "Delete Venue",
-											"request": {
-												"method": "DELETE",
-												"header": [],
+											"name": "Bad Request",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    }\n  ]\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
 												"url": {
-													"raw": "{{baseUrl}}/v1/events/:event_id/delete/",
+													"raw": "{{baseUrl}}/v1/events/create/",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"v1",
 														"events",
-														":event_id",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "v1 events delete delete",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/:id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														":id",
 														"delete",
 														""
 													],
 													"variable": [
 														{
-															"key": "event_id",
+															"key": "id",
 															"value": "string",
 															"description": "(Required) "
+														},
+														{
+															"key": "pk",
+															"value": "2754",
+															"description": "(Required) Event ID"
 														}
 													]
 												},
-												"description": "Delete an event by ID"
+												"description": "Delete an Event by ID."
 											},
 											"response": [
 												{
-													"name": "Event deleted successfully",
+													"name": "No Content",
 													"originalRequest": {
 														"method": "DELETE",
 														"header": [
@@ -306,26 +2253,63 @@
 															}
 														],
 														"url": {
-															"raw": "{{baseUrl}}/v1/events/:event_id/delete/",
+															"raw": "{{baseUrl}}/v1/events/:id/delete/",
 															"host": [
 																"{{baseUrl}}"
 															],
 															"path": [
 																"v1",
 																"events",
-																":event_id",
+																":id",
 																"delete",
 																""
 															],
 															"variable": [
 																{
-																	"key": "event_id"
+																	"key": "id"
 																}
 															]
 														}
 													},
 													"status": "No Content",
 													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/events/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"events",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
 													"_postman_previewlanguage": "text",
 													"header": [],
 													"cookie": [],
@@ -339,7 +2323,7 @@
 									"name": "update",
 									"item": [
 										{
-											"name": "Update Event",
+											"name": "v1 events update update",
 											"request": {
 												"method": "PUT",
 												"header": [
@@ -354,7 +2338,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+													"raw": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    }\n  ]\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -363,26 +2347,26 @@
 													}
 												},
 												"url": {
-													"raw": "{{baseUrl}}/v1/events/:event_id/update/",
+													"raw": "{{baseUrl}}/v1/events/:id/update/",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"v1",
 														"events",
-														":event_id",
+														":id",
 														"update",
 														""
 													],
 													"variable": [
 														{
-															"key": "event_id",
+															"key": "id",
 															"value": "string",
 															"description": "(Required) "
 														}
 													]
 												},
-												"description": "Update an existing event and its details/packages"
+												"description": "Update an existing Event and its details."
 											},
 											"response": [
 												{
@@ -406,7 +2390,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1972-03-15\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1994-09-07\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"description\": \"string\"\n}",
+															"raw": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    }\n  ]\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -415,20 +2399,20 @@
 															}
 														},
 														"url": {
-															"raw": "{{baseUrl}}/v1/events/:event_id/update/",
+															"raw": "{{baseUrl}}/v1/events/:id/update/",
 															"host": [
 																"{{baseUrl}}"
 															],
 															"path": [
 																"v1",
 																"events",
-																":event_id",
+																":id",
 																"update",
 																""
 															],
 															"variable": [
 																{
-																	"key": "event_id"
+																	"key": "id"
 																}
 															]
 														}
@@ -443,14 +2427,131 @@
 														}
 													],
 													"cookie": [],
-													"body": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1999-05-08\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1954-03-22\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"id\": 9460,\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"id\": 9668,\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"id\": 5054,\n  \"cover_image\": \"string\",\n  \"description\": \"string\"\n}"
+													"body": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"id\": 7980,\n  \"heroImage\": \"https://gIkUCSuUpxjmFZoWRXvKuicZ.ztpLKVKyDr8jelvLcGX\",\n  \"venue\": \"string\",\n  \"time\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"galleryImages\": [\n    {\n      \"id\": 358,\n      \"image\": \"https://oeyxedEyyToVfFEWrwChKDav.oiomF2H,UX.F+I5Q8yimluodKVormqvSPeJ60hNQPDNyHet9e9BAAtP\"\n    },\n    {\n      \"id\": 3146,\n      \"image\": \"https://CAakSrmpXLMmc.amawozlluffzuCcOFyQrBTx17cJfaorrXqbrdzDfaYbkYfdhrQcIKZU\"\n    }\n  ],\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"planImage\": \"http://CaVoZLUDXCgdbUEFLLcXADUslMMsmtOk.bbmefKIb5vPtGqt\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"planImage\": \"http://IELEIiqUnVEdvLjzzewbeNjabVXzYB.gtbRSoliZtANDyZKZRsBwvRqyf6OIp9e0uzbkmxe9cz2Z7\",\n      \"label\": \"string\"\n    }\n  ]\n}"
+												},
+												{
+													"name": "Bad Request",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"label\": \"string\"\n    }\n  ]\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/events/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"events",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										},
+										{
+											"name": "v1 events update partial update",
+											"request": {
+												"method": "PATCH",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/events/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"events",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
 												}
 											]
 										}
 									]
 								},
 								{
-									"name": "Get Specific Event Details",
+									"name": "v1 events read",
 									"request": {
 										"method": "GET",
 										"header": [
@@ -460,25 +2561,30 @@
 											}
 										],
 										"url": {
-											"raw": "{{baseUrl}}/v1/events/:event_id/",
+											"raw": "{{baseUrl}}/v1/events/:id/",
 											"host": [
 												"{{baseUrl}}"
 											],
 											"path": [
 												"v1",
 												"events",
-												":event_id",
+												":id",
 												""
 											],
 											"variable": [
 												{
-													"key": "event_id",
+													"key": "id",
 													"value": "string",
 													"description": "(Required) "
+												},
+												{
+													"key": "pk",
+													"value": "2754",
+													"description": "(Required) Event ID"
 												}
 											]
 										},
-										"description": "Get details of a particular event by ID"
+										"description": "Retrieve an event by ID."
 									},
 									"response": [
 										{
@@ -497,19 +2603,19 @@
 													}
 												],
 												"url": {
-													"raw": "{{baseUrl}}/v1/events/:event_id/",
+													"raw": "{{baseUrl}}/v1/events/:id/",
 													"host": [
 														"{{baseUrl}}"
 													],
 													"path": [
 														"v1",
 														"events",
-														":event_id",
+														":id",
 														""
 													],
 													"variable": [
 														{
-															"key": "event_id"
+															"key": "id"
 														}
 													]
 												}
@@ -524,14 +2630,50 @@
 												}
 											],
 											"cookie": [],
-											"body": "{\n  \"event_name\": \"string\",\n  \"event_date\": \"1999-05-08\",\n  \"detail\": {\n    \"venue_name\": \"string\",\n    \"event_date\": \"1954-03-22\",\n    \"guest_arrival_time\": \"string\",\n    \"program_begins_time\": \"string\",\n    \"event_concludes_time\": \"string\",\n    \"id\": 9460,\n    \"venue_detail\": \"string\",\n    \"venue_description\": \"string\",\n    \"date_description\": \"string\",\n    \"dress_code\": \"string\",\n    \"inclusions\": {}\n  },\n  \"package\": {\n    \"package_name\": \"string\",\n    \"package_price\": \"string\",\n    \"id\": 9668,\n    \"package_features\": {},\n    \"package_description\": \"string\"\n  },\n  \"id\": 5054,\n  \"cover_image\": \"string\",\n  \"description\": \"string\"\n}"
+											"body": "{\n  \"eventName\": \"string\",\n  \"date\": \"string\",\n  \"id\": 7980,\n  \"heroImage\": \"https://gIkUCSuUpxjmFZoWRXvKuicZ.ztpLKVKyDr8jelvLcGX\",\n  \"venue\": \"string\",\n  \"time\": \"string\",\n  \"dressCode\": \"string\",\n  \"inclusions\": {},\n  \"galleryImages\": [\n    {\n      \"id\": 358,\n      \"image\": \"https://oeyxedEyyToVfFEWrwChKDav.oiomF2H,UX.F+I5Q8yimluodKVormqvSPeJ60hNQPDNyHet9e9BAAtP\"\n    },\n    {\n      \"id\": 3146,\n      \"image\": \"https://CAakSrmpXLMmc.amawozlluffzuCcOFyQrBTx17cJfaorrXqbrdzDfaYbkYfdhrQcIKZU\"\n    }\n  ],\n  \"plans\": [\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"planImage\": \"http://CaVoZLUDXCgdbUEFLLcXADUslMMsmtOk.bbmefKIb5vPtGqt\",\n      \"label\": \"string\"\n    },\n    {\n      \"planType\": \"string\",\n      \"description\": {},\n      \"price\": \"string\",\n      \"pricingType\": \"string\",\n      \"planImage\": \"http://IELEIiqUnVEdvLjzzewbeNjabVXzYB.gtbRSoliZtANDyZKZRsBwvRqyf6OIp9e0uzbkmxe9cz2Z7\",\n      \"label\": \"string\"\n    }\n  ]\n}"
+										},
+										{
+											"name": "Not Found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/events/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"events",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
 										}
 									]
 								}
 							]
 						},
 						{
-							"name": "Get List of events",
+							"name": "v1 events list",
 							"request": {
 								"method": "GET",
 								"header": [
@@ -551,7 +2693,7 @@
 										""
 									]
 								},
-								"description": "Get list of all events"
+								"description": "List all events."
 							},
 							"response": [
 								{
@@ -591,7 +2733,1746 @@
 										}
 									],
 									"cookie": [],
-									"body": "[\n  {\n    \"event_name\": \"string\",\n    \"event_date\": \"2012-12-08\",\n    \"detail\": {\n      \"venue_name\": \"string\",\n      \"event_date\": \"1967-04-24\",\n      \"guest_arrival_time\": \"string\",\n      \"program_begins_time\": \"string\",\n      \"event_concludes_time\": \"string\",\n      \"id\": 4556,\n      \"venue_detail\": \"string\",\n      \"venue_description\": \"string\",\n      \"date_description\": \"string\",\n      \"dress_code\": \"string\",\n      \"inclusions\": {}\n    },\n    \"package\": {\n      \"package_name\": \"string\",\n      \"package_price\": \"string\",\n      \"id\": 1000,\n      \"package_features\": {},\n      \"package_description\": \"string\"\n    },\n    \"id\": 8872,\n    \"cover_image\": \"string\",\n    \"description\": \"string\"\n  },\n  {\n    \"event_name\": \"string\",\n    \"event_date\": \"2009-06-29\",\n    \"detail\": {\n      \"venue_name\": \"string\",\n      \"event_date\": \"1982-12-17\",\n      \"guest_arrival_time\": \"string\",\n      \"program_begins_time\": \"string\",\n      \"event_concludes_time\": \"string\",\n      \"id\": 801,\n      \"venue_detail\": \"string\",\n      \"venue_description\": \"string\",\n      \"date_description\": \"string\",\n      \"dress_code\": \"string\",\n      \"inclusions\": {}\n    },\n    \"package\": {\n      \"package_name\": \"string\",\n      \"package_price\": \"string\",\n      \"id\": 7116,\n      \"package_features\": {},\n      \"package_description\": \"string\"\n    },\n    \"id\": 1488,\n    \"cover_image\": \"string\",\n    \"description\": \"string\"\n  }\n]"
+									"body": "[\n  {\n    \"eventName\": \"string\",\n    \"date\": \"string\",\n    \"id\": 3587,\n    \"heroImage\": \"https://dJBbuuJOTJrjDwMjelntpaPUOiWRZjIYl.ndesHE0Igc\",\n    \"venue\": \"string\",\n    \"time\": \"string\",\n    \"dressCode\": \"string\",\n    \"inclusions\": {},\n    \"galleryImages\": [\n      {\n        \"id\": 1922,\n        \"image\": \"https://wrPxblgoWnctGwJYSUxbstPeoKUwlKYNC.vquaNU-DOpuwS.fF-EKV069Z,TRiQo7M8YZwb09J1FUBGB8oHotILJL,jH\"\n      },\n      {\n        \"id\": 3563,\n        \"image\": \"http://oeG.dsoCdrSQnGxODa4FZ3mbYvk0YF5LM0,,dC,vu4okYuil52fSzv0RlxfVo9aB\"\n      }\n    ],\n    \"plans\": [\n      {\n        \"planType\": \"string\",\n        \"description\": {},\n        \"price\": \"string\",\n        \"pricingType\": \"string\",\n        \"planImage\": \"http://BPCcNWs.zxLdUQFNhEXwaKUo.cvs,KOsy9QqSO3.pcKhmMXyBm+Ih4EJIky-rpjg-cuWK-uaB6B\",\n        \"label\": \"string\"\n      },\n      {\n        \"planType\": \"string\",\n        \"description\": {},\n        \"price\": \"string\",\n        \"pricingType\": \"string\",\n        \"planImage\": \"https://gqJeqvoyVJzWr.pwRp+Gx9lzu9UlzH3YqCNsZhW70VLjqTMca-r4cAorwLfFbM..7uqAyXkOqQXRE\",\n        \"label\": \"string\"\n      }\n    ]\n  },\n  {\n    \"eventName\": \"string\",\n    \"date\": \"string\",\n    \"id\": 7712,\n    \"heroImage\": \"https://cvRAzeQEZnCBKCLLohGdCouFTkHaiPo.mtoqNiZqEyvdd0g7u-AUpWjbiB+5.6VPebfV3BWuee,I-X,XpXgowHZAE.ONO\",\n    \"venue\": \"string\",\n    \"time\": \"string\",\n    \"dressCode\": \"string\",\n    \"inclusions\": {},\n    \"galleryImages\": [\n      {\n        \"id\": 4927,\n        \"image\": \"https://IySrpGREVRXKQSmebxzjywYMngxUebexD.eayn39QZ6O0GoHeaLkvEvqEjD4KTD1RtN6cGhEB+DGgy0t\"\n      },\n      {\n        \"id\": 8377,\n        \"image\": \"https://EGlgfgtqkiwannrBwrZsSZHfoNUnAUg.nzwjoS-BHlsKLYFLP5jUxmoRRKEzbZoKbe7rin4HbL.g9AAKN9a\"\n      }\n    ],\n    \"plans\": [\n      {\n        \"planType\": \"string\",\n        \"description\": {},\n        \"price\": \"string\",\n        \"pricingType\": \"st\",\n        \"planImage\": \"https://XxFJasLQEZXDRG.wcuCLbfeLVxEK-\",\n        \"label\": \"string\"\n      },\n      {\n        \"planType\": \"string\",\n        \"description\": {},\n        \"price\": \"string\",\n        \"pricingType\": \"string\",\n        \"planImage\": \"https://KRxS.fyCCNQuY8des.AHU,r7vB\",\n        \"label\": \"string\"\n      }\n    ]\n  }\n]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "orders",
+					"item": [
+						{
+							"name": "place",
+							"item": [
+								{
+									"name": "Place an event booking",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"customer\": {\n    \"email\": \"john.doe@example.com\",\n    \"name\": \"John Doe\",\n    \"phone\": \"9876543210\",\n    \"address\": \"221B Baker Street, London\"\n  },\n  \"bookings\": [\n    {\n      \"event_package_id\": 3,\n      \"quantity\": 2\n    },\n    {\n      \"event_package_id\": 3,\n      \"quantity\": 2\n    }\n  ]\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/v1/orders/place/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"orders",
+												"place",
+												""
+											]
+										},
+										"description": "Create a new event booking with customer details and package selections."
+									},
+									"response": [
+										{
+											"name": "Booking created successfully",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"customer\": {\n    \"email\": \"john.doe@example.com\",\n    \"name\": \"John Doe\",\n    \"phone\": \"9876543210\",\n    \"address\": \"221B Baker Street, London\"\n  },\n  \"bookings\": [\n    {\n      \"event_package_id\": 3,\n      \"quantity\": 2\n    },\n    {\n      \"event_package_id\": 3,\n      \"quantity\": 2\n    }\n  ]\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/orders/place/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"orders",
+														"place",
+														""
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "Validation error",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"customer\": {\n    \"email\": \"john.doe@example.com\",\n    \"name\": \"John Doe\",\n    \"phone\": \"9876543210\",\n    \"address\": \"221B Baker Street, London\"\n  },\n  \"bookings\": [\n    {\n      \"event_package_id\": 3,\n      \"quantity\": 2\n    },\n    {\n      \"event_package_id\": 3,\n      \"quantity\": 2\n    }\n  ]\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/orders/place/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"orders",
+														"place",
+														""
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{order_id}",
+							"item": [
+								{
+									"name": "Get specific order details",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/v1/orders/:order_id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"orders",
+												":order_id",
+												""
+											],
+											"variable": [
+												{
+													"key": "order_id",
+													"value": "string",
+													"description": "(Required) "
+												}
+											]
+										},
+										"description": "Get all the details of a specific order by order ID"
+									},
+									"response": [
+										{
+											"name": "Order fetched successfully",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/orders/:order_id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"orders",
+														":order_id",
+														""
+													],
+													"variable": [
+														{
+															"key": "order_id"
+														}
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										},
+										{
+											"name": "Validation error",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/orders/:order_id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"orders",
+														":order_id",
+														""
+													],
+													"variable": [
+														{
+															"key": "order_id"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "packages",
+					"item": [
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "v1 packages delete delete",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/packages/:id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"packages",
+														":id",
+														"delete",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														},
+														{
+															"key": "pk",
+															"value": "2754",
+															"description": "(Required) Package ID"
+														}
+													]
+												},
+												"description": "Delete an Event Package by ID."
+											},
+											"response": [
+												{
+													"name": "No Content",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/packages/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"packages",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "No Content",
+													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/packages/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"packages",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "update",
+									"item": [
+										{
+											"name": "v1 packages update update",
+											"request": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"planType\": \"string\",\n  \"description\": {},\n  \"price\": \"string\",\n  \"pricingType\": \"string\",\n  \"label\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/packages/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"packages",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												},
+												"description": "Update an Event Package."
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"planType\": \"string\",\n  \"description\": {},\n  \"price\": \"string\",\n  \"pricingType\": \"string\",\n  \"label\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/packages/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"packages",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"planType\": \"str\",\n  \"description\": {},\n  \"price\": \"string\",\n  \"pricingType\": \"string\",\n  \"planImage\": \"https://zEo.colcq.uLdpnC32sh7dZsWsaqkDi50HlrjyY3JeGZ\",\n  \"label\": \"string\"\n}"
+												},
+												{
+													"name": "Bad Request",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"planType\": \"string\",\n  \"description\": {},\n  \"price\": \"string\",\n  \"pricingType\": \"string\",\n  \"label\": \"string\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/packages/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"packages",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										},
+										{
+											"name": "v1 packages update partial update",
+											"request": {
+												"method": "PATCH",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/packages/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"packages",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/packages/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"packages",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "v1 packages read",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/packages/:id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"packages",
+												":id",
+												""
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "string",
+													"description": "(Required) "
+												},
+												{
+													"key": "pk",
+													"value": "2754",
+													"description": "(Required) Package ID"
+												}
+											]
+										},
+										"description": "Retrieve an Event Package by ID."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/packages/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"packages",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"planType\": \"str\",\n  \"description\": {},\n  \"price\": \"string\",\n  \"pricingType\": \"string\",\n  \"planImage\": \"https://zEo.colcq.uLdpnC32sh7dZsWsaqkDi50HlrjyY3JeGZ\",\n  \"label\": \"string\"\n}"
+										},
+										{
+											"name": "Not Found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/packages/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"packages",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "v1 packages list",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/packages/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"packages",
+										""
+									]
+								},
+								"description": "List all Packages."
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/packages/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"packages",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n  {\n    \"planType\": \"string\",\n    \"description\": {},\n    \"price\": \"string\",\n    \"pricingType\": \"string\",\n    \"planImage\": \"https://NafcStWOGqcIkOosEyRqONdExsHG.ltts1p93YOHWVYmnfDeRlUZqJ-otObKCic,Jyn9m-I4\",\n    \"label\": \"string\"\n  },\n  {\n    \"planType\": \"string\",\n    \"description\": {},\n    \"price\": \"string\",\n    \"pricingType\": \"string\",\n    \"planImage\": \"https://XWNkRyDsWvcvXWnTYBjunZXZ.xdZIWwA\",\n    \"label\": \"string\"\n  }\n]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "promocodes",
+					"item": [
+						{
+							"name": "create",
+							"item": [
+								{
+									"name": "Create a new promo code",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/v1/promocodes/create/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"promocodes",
+												"create",
+												""
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": \"string\",\n  \"valid_until\": \"1958-09-22T09:53:58.872Z\",\n  \"id\": 79,\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2025-01-23T07:20:47.702Z\",\n  \"is_active\": false,\n  \"usage_limit\": 5681,\n  \"usage_count\": 5582\n}"
+										},
+										{
+											"name": "Validation Error",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/create/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														"create",
+														""
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{id}",
+							"item": [
+								{
+									"name": "delete",
+									"item": [
+										{
+											"name": "Delete a promo code",
+											"request": {
+												"method": "DELETE",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/:id/delete/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														":id",
+														"delete",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Deleted",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "No Content",
+													"code": 204,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "DELETE",
+														"header": [
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/delete/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"delete",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "update",
+									"item": [
+										{
+											"name": "Update a promo code",
+											"request": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"code\": \"string\",\n  \"valid_until\": \"1958-09-22T09:53:58.872Z\",\n  \"id\": 79,\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2025-01-23T07:20:47.702Z\",\n  \"is_active\": false,\n  \"usage_limit\": 5681,\n  \"usage_count\": 5582\n}"
+												},
+												{
+													"name": "Validation Error",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PUT",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										},
+										{
+											"name": "Partially update a promo code",
+											"request": {
+												"method": "PATCH",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														":id",
+														"update",
+														""
+													],
+													"variable": [
+														{
+															"key": "id",
+															"value": "string",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Untitled Response",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"code\": \"string\",\n  \"valid_until\": \"1958-09-22T09:53:58.872Z\",\n  \"id\": 79,\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2025-01-23T07:20:47.702Z\",\n  \"is_active\": false,\n  \"usage_limit\": 5681,\n  \"usage_count\": 5582\n}"
+												},
+												{
+													"name": "Validation Error",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "Basic <credentials>",
+																"description": "Added as a part of security scheme: basic"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"code\": \"string\",\n  \"valid_until\": \"2025-02-04T13:04:55.361Z\",\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2019-04-13T06:44:39.876Z\",\n  \"is_active\": false,\n  \"usage_limit\": 7141,\n  \"usage_count\": 5468\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/v1/promocodes/:id/update/",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"v1",
+																"promocodes",
+																":id",
+																"update",
+																""
+															],
+															"variable": [
+																{
+																	"key": "id"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Retrieve promo code details",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/promocodes/:id/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"promocodes",
+												":id",
+												""
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "string",
+													"description": "(Required) "
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": \"string\",\n  \"valid_until\": \"1958-09-22T09:53:58.872Z\",\n  \"id\": 79,\n  \"description\": \"string\",\n  \"discount_percent\": \"string\",\n  \"max_discount_amount\": \"string\",\n  \"valid_from\": \"2025-01-23T07:20:47.702Z\",\n  \"is_active\": false,\n  \"usage_limit\": 5681,\n  \"usage_count\": 5582\n}"
+										},
+										{
+											"name": "Not Found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/promocodes/:id/",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"promocodes",
+														":id",
+														""
+													],
+													"variable": [
+														{
+															"key": "id"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "List all promo codes",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/promocodes/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"promocodes",
+										""
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Untitled Response",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Basic <credentials>",
+												"description": "Added as a part of security scheme: basic"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/promocodes/",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"promocodes",
+												""
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "[\n  {\n    \"code\": \"string\",\n    \"valid_until\": \"1953-04-11T08:30:46.322Z\",\n    \"id\": 6008,\n    \"description\": \"string\",\n    \"discount_percent\": \"string\",\n    \"max_discount_amount\": \"string\",\n    \"valid_from\": \"1984-10-05T18:16:33.800Z\",\n    \"is_active\": false,\n    \"usage_limit\": 8672,\n    \"usage_count\": 772\n  },\n  {\n    \"code\": \"string\",\n    \"valid_until\": \"1954-09-12T07:46:57.926Z\",\n    \"id\": 4778,\n    \"description\": \"string\",\n    \"discount_percent\": \"string\",\n    \"max_discount_amount\": \"string\",\n    \"valid_from\": \"1995-06-25T20:15:07.352Z\",\n    \"is_active\": false,\n    \"usage_limit\": 4342,\n    \"usage_count\": 3274\n  }\n]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "reports",
+					"item": [
+						{
+							"name": "events",
+							"item": [
+								{
+									"name": "Event-wise Reporting",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/reports/events/?event_id=2754",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"reports",
+												"events",
+												""
+											],
+											"query": [
+												{
+													"key": "event_id",
+													"value": "2754",
+													"description": "Filter by event ID"
+												}
+											]
+										},
+										"description": "Event-wise reporting with guest count, revenue, and RSVP summary."
+									},
+									"response": [
+										{
+											"name": "Untitled Response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Basic <credentials>",
+														"description": "Added as a part of security scheme: basic"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/v1/reports/events/?event_id=2754",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"v1",
+														"reports",
+														"events",
+														""
+													],
+													"query": [
+														{
+															"key": "event_id",
+															"value": "2754",
+															"description": "Filter by event ID"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "[\n  {\n    \"event_name\": \"string\",\n    \"event_date\": \"string\",\n    \"total_guests\": 77,\n    \"total_revenue\": \"string\",\n    \"rsvp_summary\": {\n      \"key_0\": \"string\"\n    },\n    \"id\": 2088\n  },\n  {\n    \"event_name\": \"string\",\n    \"event_date\": \"string\",\n    \"total_guests\": 6274,\n    \"total_revenue\": \"string\",\n    \"rsvp_summary\": {\n      \"key_0\": \"string\",\n      \"key_1\": \"string\"\n    },\n    \"id\": 7488\n  }\n]"
+										}
+									]
 								}
 							]
 						}
@@ -618,14 +4499,93 @@
 											}
 										],
 										"body": {
-											"mode": "raw",
-											"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
-											"options": {
-												"raw": {
-													"headerFamily": "json",
-													"language": "json"
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "name",
+													"value": "Luxury Banquet Hall",
+													"type": "text"
+												},
+												{
+													"key": "detail.subtitle",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.description",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.why_choose_us",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.cards[0].title",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.cards[0].subtitle",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.cards[0].description",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.cards[1].title",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.cards[1].subtitle",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "detail.cards[1].description",
+													"value": "test",
+													"type": "text",
+													"disabled": true
+												},
+												{
+													"key": "cover_image",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "detail_cover_image",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "card_1_cover_image",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "card_0_cover_image",
+													"type": "file",
+													"src": "/C:/Users/admin/Downloads/test.png"
+												},
+												{
+													"key": "detail",
+													"value": "{\n  \"subtitle\": \"Beautiful place\",\n  \"description\": \"This is a test venue\",\n  \"why_choose_us\": \"Because it's awesome\",\n  \"cards\": [\n    {\n      \"title\": \"Card 1\",\n      \"subtitle\": \"Sub of card 1\",\n      \"description\": \"Card 1 description\"\n    },\n    {\n      \"title\": \"Card 2\",\n      \"subtitle\": \"Sub of card 2\",\n      \"description\": \"Card 2 description\"\n    }\n  ]\n}\n",
+													"type": "text"
 												}
-											}
+											]
 										},
 										"url": {
 											"raw": "{{baseUrl}}/v1/venues/create/",
@@ -663,7 +4623,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -694,7 +4654,7 @@
 												}
 											],
 											"cookie": [],
-											"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+											"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 7246,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 1099,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 1582,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 301,\n  \"cover_image\": \"string\"\n}"
 										},
 										{
 											"name": "Validation error",
@@ -713,7 +4673,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -771,7 +4731,7 @@
 													"variable": [
 														{
 															"key": "venue_id",
-															"value": "5977",
+															"value": "2754",
 															"description": "(Required) ID of the venue"
 														}
 													]
@@ -876,7 +4836,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -899,7 +4859,7 @@
 													"variable": [
 														{
 															"key": "venue_id",
-															"value": "5977",
+															"value": "2754",
 															"description": "(Required) ID of the venue"
 														}
 													]
@@ -928,7 +4888,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -965,7 +4925,7 @@
 														}
 													],
 													"cookie": [],
-													"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+													"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 7246,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 1099,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 1582,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 301,\n  \"cover_image\": \"string\"\n}"
 												},
 												{
 													"name": "Validation error",
@@ -984,7 +4944,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -1035,7 +4995,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -1087,7 +5047,7 @@
 												],
 												"body": {
 													"mode": "raw",
-													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+													"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 													"options": {
 														"raw": {
 															"headerFamily": "json",
@@ -1110,7 +5070,7 @@
 													"variable": [
 														{
 															"key": "venue_id",
-															"value": "5977",
+															"value": "2754",
 															"description": "(Required) ID of the venue"
 														}
 													]
@@ -1139,7 +5099,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -1176,7 +5136,7 @@
 														}
 													],
 													"cookie": [],
-													"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+													"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 7246,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 1099,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 1582,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 301,\n  \"cover_image\": \"string\"\n}"
 												},
 												{
 													"name": "Validation error",
@@ -1195,7 +5155,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -1246,7 +5206,7 @@
 														],
 														"body": {
 															"mode": "raw",
-															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"st\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
+															"raw": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"subtitle\": \"string\",\n        \"description\": \"string\"\n      }\n    ]\n  }\n}",
 															"options": {
 																"raw": {
 																	"headerFamily": "json",
@@ -1308,7 +5268,7 @@
 											"variable": [
 												{
 													"key": "venue_id",
-													"value": "5977",
+													"value": "5",
 													"description": "(Required) ID of the venue"
 												}
 											]
@@ -1359,7 +5319,7 @@
 												}
 											],
 											"cookie": [],
-											"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 781,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 2183,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 4669,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 2300,\n  \"cover_image\": \"string\"\n}"
+											"body": "{\n  \"name\": \"string\",\n  \"detail\": {\n    \"id\": 7246,\n    \"cover_image\": \"string\",\n    \"subtitle\": \"string\",\n    \"description\": \"string\",\n    \"why_choose_us\": \"string\",\n    \"cards\": [\n      {\n        \"title\": \"string\",\n        \"id\": 1099,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      },\n      {\n        \"title\": \"string\",\n        \"id\": 1582,\n        \"subtitle\": \"string\",\n        \"description\": \"string\",\n        \"cover_image\": \"string\"\n      }\n    ]\n  },\n  \"id\": 301,\n  \"cover_image\": \"string\"\n}"
 										},
 										{
 											"name": "Venue not found",
@@ -1462,7 +5422,7 @@
 										}
 									],
 									"cookie": [],
-									"body": "[\n  {\n    \"name\": \"string\",\n    \"detail\": {\n      \"id\": 7763,\n      \"cover_image\": \"string\",\n      \"subtitle\": \"string\",\n      \"description\": \"string\",\n      \"why_choose_us\": \"string\",\n      \"cards\": [\n        {\n          \"title\": \"string\",\n          \"id\": 7165,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        },\n        {\n          \"title\": \"string\",\n          \"id\": 3372,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        }\n      ]\n    },\n    \"id\": 7955,\n    \"cover_image\": \"string\"\n  },\n  {\n    \"name\": \"string\",\n    \"detail\": {\n      \"id\": 6646,\n      \"cover_image\": \"string\",\n      \"subtitle\": \"string\",\n      \"description\": \"string\",\n      \"why_choose_us\": \"string\",\n      \"cards\": [\n        {\n          \"title\": \"string\",\n          \"id\": 1210,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        },\n        {\n          \"title\": \"string\",\n          \"id\": 691,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        }\n      ]\n    },\n    \"id\": 3275,\n    \"cover_image\": \"string\"\n  }\n]"
+									"body": "[\n  {\n    \"name\": \"string\",\n    \"detail\": {\n      \"id\": 805,\n      \"cover_image\": \"string\",\n      \"subtitle\": \"string\",\n      \"description\": \"string\",\n      \"why_choose_us\": \"string\",\n      \"cards\": [\n        {\n          \"title\": \"string\",\n          \"id\": 1291,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        },\n        {\n          \"title\": \"string\",\n          \"id\": 1162,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        }\n      ]\n    },\n    \"id\": 9266,\n    \"cover_image\": \"string\"\n  },\n  {\n    \"name\": \"string\",\n    \"detail\": {\n      \"id\": 2613,\n      \"cover_image\": \"string\",\n      \"subtitle\": \"string\",\n      \"description\": \"string\",\n      \"why_choose_us\": \"string\",\n      \"cards\": [\n        {\n          \"title\": \"string\",\n          \"id\": 2203,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        },\n        {\n          \"title\": \"st\",\n          \"id\": 3540,\n          \"subtitle\": \"string\",\n          \"description\": \"string\",\n          \"cover_image\": \"string\"\n        }\n      ]\n    },\n    \"id\": 8745,\n    \"cover_image\": \"string\"\n  }\n]"
 								}
 							]
 						}

@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, parser_classes
 from rest_framework.permissions import AllowAny
 from django.template.loader import render_to_string
 from rest_framework.response import Response
@@ -12,6 +12,8 @@ from .models import Venue, Event, EventDetail, EventPackage,VenueCard,VenueDetai
 from .serializers import VenueSerializer, EventSerializer, EventOrderCreateSerializer, EventOrderSerializer, GetCustomerSerializer, PromoCodeSerializer,EventReportSerializer,EventPackageSerializer,ContactDetailSerializer
 from django.db.models import Count, Q, Sum
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+import json
 
 # Create your views here.
 
@@ -65,12 +67,56 @@ def venue_detail(request, venue_id):
 )
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@parser_classes([MultiPartParser, FormParser, JSONParser])
 def create_venue(request):
-    serializer = VenueSerializer(data=request.data)
-    if serializer.is_valid():
-        venue = serializer.save()
-        return Response(VenueSerializer(venue).data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    data = request.data.copy()
+
+    # ----------------------------
+    # Step 1: Parse `detail` JSON if sent as string
+    # ----------------------------
+    if "detail" in data and isinstance(data["detail"], str):
+        try:
+            data["detail"] = json.loads(data["detail"])
+        except json.JSONDecodeError:
+            return Response({"detail": "Invalid JSON for detail"}, status=status.HTTP_400_BAD_REQUEST)
+
+    detail_data = data.get("detail", {})
+    cards_data = detail_data.pop("cards", [])
+
+    # ----------------------------
+    # Step 2: Attach images from request.FILES
+    # ----------------------------
+    if "cover_image" in request.FILES:
+        data["cover_image"] = request.FILES["cover_image"]
+
+    if "detail_cover_image" in request.FILES:
+        detail_data["cover_image"] = request.FILES["detail_cover_image"]
+
+    for i, card in enumerate(cards_data):
+        card_file = request.FILES.get(f"card_{i}_cover_image")
+        if card_file:
+            card["cover_image"] = card_file
+
+    # ----------------------------
+    # Step 3: Create objects manually
+    # ----------------------------
+    venue_detail = VenueDetail.objects.create(**detail_data)
+
+    for card in cards_data:
+        VenueCard.objects.create(venue_detail=venue_detail, **card)
+
+    venue = Venue.objects.create(
+        name=data.get("name"),
+        cover_image=data.get("cover_image"),
+        detail=venue_detail
+    )
+
+    # ----------------------------
+    # Step 4: Serialize and return response
+    # ----------------------------
+    serializer = VenueSerializer(venue, context={"request": request})
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
+
 
 
 @swagger_auto_schema(
@@ -152,18 +198,101 @@ def delete_venue(request, venue_id):
 )
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@parser_classes([MultiPartParser, FormParser])
 def create_event(request):
-    serializer = EventSerializer(data=request.data)
-    if serializer.is_valid():
-        event = serializer.save()
-        
-         # Handle gallery images
-        gallery_files = request.FILES.getlist("galleryImages")
-        for file in gallery_files:
-            EventGalleryImage.objects.create(event=event, image=file)
-        
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    data = request.data.copy()
+
+    # ----------------------------
+    # Parse plans JSON if sent as string
+    # ----------------------------
+    plans_data = []
+    if "plans" in data:
+        try:
+            if isinstance(data["plans"], str):
+                plans_data = json.loads(data["plans"])
+            else:
+                plans_data = data["plans"]
+        except json.JSONDecodeError:
+            return Response({"plans": "Invalid JSON"}, status=status.HTTP_400_BAD_REQUEST)
+
+    # ----------------------------
+    # Extract venue and time info
+    # ----------------------------
+    venue_data = {}
+    if "venue" in data:
+        try:
+            if isinstance(data["venue"], str):
+                venue_data = json.loads(data["venue"])
+            else:
+                venue_data = data["venue"]
+        except json.JSONDecodeError:
+            return Response({"venue": "Invalid JSON"}, status=status.HTTP_400_BAD_REQUEST)
+
+    time_data = {}
+    if "time" in data:
+        try:
+            if isinstance(data["time"], str):
+                time_data = json.loads(data["time"])
+            else:
+                time_data = data["time"]
+        except json.JSONDecodeError:
+            return Response({"time": "Invalid JSON"}, status=status.HTTP_400_BAD_REQUEST)
+
+    # ----------------------------
+    # Handle EventDetail creation
+    # ----------------------------
+    event_detail = EventDetail.objects.create(
+        venue_address=venue_data.get("address", ""),
+        venue_description=venue_data.get("description", ""),
+        guest_arrival_time=time_data.get("guestArrival", ""),
+        program_begins_time=time_data.get("programBegin", ""),
+        event_concludes_time=time_data.get("eventConclude", ""),
+    )
+
+    # ----------------------------
+    # Handle Event cover image
+    # ----------------------------
+    cover_image = request.FILES.get("heroImage")
+
+    # ----------------------------
+    # Create Event
+    # ----------------------------
+    event = Event.objects.create(
+        event_name=data.get("eventName"),
+        event_date=data.get("date"),
+        cover_image=cover_image,
+        dress_code=data.get("dressCode", ""),
+        inclusions=data.get("inclusions", []),
+        detail=event_detail,
+    )
+
+    # ----------------------------
+    # Handle EventGalleryImages
+    # ----------------------------
+    gallery_files = request.FILES.getlist("galleryImages")
+    for file in gallery_files:
+        EventGalleryImage.objects.create(event=event, image=file)
+
+    # ----------------------------
+    # Handle Event Packages
+    # ----------------------------
+    for plan in plans_data:
+        plan_image = request.FILES.get(plan.get("planImageFieldName", ""))  # optional file field
+        EventPackage.objects.create(
+            event=event,
+            plan_type=plan["planType"],
+            plan_image=plan_image,
+            description=plan.get("description", []),
+            price=plan["price"],
+            pricing_type=plan["pricingType"],
+            label=plan.get("label"),
+        )
+
+    # ----------------------------
+    # Serialize and return
+    # ----------------------------
+    serializer = EventSerializer(event, context={"request": request})
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 @swagger_auto_schema(
@@ -372,24 +501,30 @@ def place_order(request):
         customer_data = serializer.validated_data["customer"]
         items_data = serializer.validated_data["items"]
         promo_code_value = serializer.validated_data.get("promo_code")
+        number_of_people = serializer.validated_data.get("number_of_people", 1)
+        payment_id = serializer.validated_data.get("payment_id", None)
+        payment_status = serializer.validated_data.get("payment_status", "pending")
 
-        # Create/get customer
+        # Get or create customer (do NOT update if exists)
         customer, created = Customer.objects.get_or_create(
-            email=customer_data["email"], defaults=customer_data
+            email=customer_data["email"],
+            defaults=customer_data  # only used if new
         )
-        if not created:
-            for k, v in customer_data.items():
-                setattr(customer, k, v)
-            customer.save()
 
         # Create order
-        order = EventOrder.objects.create(customer=customer)
+        order = EventOrder.objects.create(
+            customer=customer,
+            number_of_people=number_of_people,
+            payment_id=payment_id,
+            payment_status=payment_status
+        )
         total_amount = 0
 
+        # Create order items
         for item in items_data:
             package = EventPackage.objects.get(id=item["package"])
             quantity = item["quantity"]
-            price = package.package_price
+            price = package.price  # replace with actual price field
             total_price = price * quantity
 
             EventOrderItem.objects.create(
@@ -404,7 +539,7 @@ def place_order(request):
         discount_applied = 0
         applied_promo = None
 
-        # PromoCode Handling
+        # Promo code handling
         if promo_code_value:
             try:
                 promo = PromoCode.objects.get(code=promo_code_value)
@@ -417,16 +552,16 @@ def place_order(request):
                     promo.usage_count += 1
                     promo.save()
                 else:
-                    return Response({"error": "Promo code is invalid or expired."}, status=status.HTTP_400_BAD_REQUEST)
+                    return Response({"error": "Promo code is invalid or expired."}, status=400)
             except PromoCode.DoesNotExist:
-                return Response({"error": "Promo code not found."}, status=status.HTTP_404_NOT_FOUND)
+                return Response({"error": "Promo code not found."}, status=404)
 
         # Save final total
         order.total_amount = total_amount
         order.save()
 
-        # Send confirmation email
-        html_message = render_to_string("emails/order_confirmation.html", {
+        # Send confirmation email (optional)
+        html_message = render_to_string("order_confirmation.html", {
             "order": order,
             "customer": customer,
             "items": order.items.all(),
@@ -444,10 +579,15 @@ def place_order(request):
         response_data = EventOrderSerializer(order).data
         response_data["discount_applied"] = float(discount_applied)
         response_data["promo_code"] = applied_promo.code if applied_promo else None
+        response_data["payment_id"] = payment_id
+        response_data["payment_status"] = payment_status
+        response_data["number_of_people"] = number_of_people
 
-        return Response(response_data, status=status.HTTP_201_CREATED)
+        return Response(response_data, status=201)
 
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    return Response(serializer.errors, status=400)
+
+
 
 
 
@@ -884,8 +1024,36 @@ def event_report(request):
 def create_contact(request):
     serializer = ContactDetailSerializer(data=request.data)
     if serializer.is_valid():
-        serializer.save()
+        contact = serializer.save()
+
+        # Prepare email content
+        subject = "New Contact Entry Done"
+        message = f"""
+        New contact has been submitted:
+
+        Name: {contact.name}
+        Email: {contact.email}
+        Phone: {contact.phone}
+        Inquiry Type: {contact.inquiry_type}
+        Budget: {contact.budget}
+        Event Date: {contact.event_date}
+        Guest Count: {contact.guest_count}
+        BYG Space: {contact.byg_space}
+        Event Vision: {contact.event_vision}
+        Privacy Consent: {contact.privacy_consent}
+        """
+
+        # Send email
+        send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=["anurag2001jha@gmail.com"],
+            fail_silently=False,
+        )
+
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 

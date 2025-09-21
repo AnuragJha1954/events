@@ -36,7 +36,6 @@ class Venue(models.Model):
     def __str__(self):
         return self.name
 
-from django.db import models
 
 
 class EventDetail(models.Model):
@@ -111,8 +110,20 @@ class EventOrder(models.Model):
     created_at = models.DateTimeField(default=timezone.now)
     total_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
 
+    # New payment fields
+    payment_id = models.CharField(max_length=255, blank=True, null=True)
+    payment_status = models.CharField(
+        max_length=50,
+        choices=[("pending", "Pending"), ("success", "Success"), ("failed", "Failed")],
+        default="pending"
+    )
+
+    # Number of people
+    number_of_people = models.PositiveIntegerField(default=1)
+
     def __str__(self):
         return f"Order {self.order_id} - {self.customer.email}"
+
 
 class EventOrderItem(models.Model):
     RSVP_CHOICES = [
