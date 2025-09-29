@@ -200,99 +200,112 @@ def delete_venue(request, venue_id):
 @permission_classes([AllowAny])
 @parser_classes([MultiPartParser, FormParser])
 def create_event(request):
-    data = request.data.copy()
+    data = request.data
 
     # ----------------------------
-    # Parse plans JSON if sent as string
+    # Parse JSON fields manually
     # ----------------------------
-    plans_data = []
-    if "plans" in data:
-        try:
-            if isinstance(data["plans"], str):
-                plans_data = json.loads(data["plans"])
-            else:
-                plans_data = data["plans"]
-        except json.JSONDecodeError:
-            return Response({"plans": "Invalid JSON"}, status=status.HTTP_400_BAD_REQUEST)
+    def parse_json(field_name):
+        value = data.get(field_name, {})
+        if isinstance(value, str):
+            try:
+                return json.loads(value)
+            except json.JSONDecodeError:
+                return {}
+        return value
+
+    venue_data = parse_json("venue")
+    time_data = parse_json("time")
+    plans_json = parse_json("plans")  # original JSON without images
+    inclusions_data = parse_json("inclusions")
 
     # ----------------------------
-    # Extract venue and time info
-    # ----------------------------
-    venue_data = {}
-    if "venue" in data:
-        try:
-            if isinstance(data["venue"], str):
-                venue_data = json.loads(data["venue"])
-            else:
-                venue_data = data["venue"]
-        except json.JSONDecodeError:
-            return Response({"venue": "Invalid JSON"}, status=status.HTTP_400_BAD_REQUEST)
-
-    time_data = {}
-    if "time" in data:
-        try:
-            if isinstance(data["time"], str):
-                time_data = json.loads(data["time"])
-            else:
-                time_data = data["time"]
-        except json.JSONDecodeError:
-            return Response({"time": "Invalid JSON"}, status=status.HTTP_400_BAD_REQUEST)
-
-    # ----------------------------
-    # Handle EventDetail creation
+    # Create EventDetail
     # ----------------------------
     event_detail = EventDetail.objects.create(
         venue_address=venue_data.get("address", ""),
         venue_description=venue_data.get("description", ""),
         guest_arrival_time=time_data.get("guestArrival", ""),
         program_begins_time=time_data.get("programBegin", ""),
-        event_concludes_time=time_data.get("eventConclude", ""),
+        event_concludes_time=time_data.get("eventConclude", "")
     )
 
     # ----------------------------
-    # Handle Event cover image
+    # Create Event with hero image
     # ----------------------------
-    cover_image = request.FILES.get("heroImage")
-
-    # ----------------------------
-    # Create Event
-    # ----------------------------
+    hero_image = request.FILES.get("heroImage")
+    print(hero_image)
     event = Event.objects.create(
-        event_name=data.get("eventName"),
-        event_date=data.get("date"),
-        cover_image=cover_image,
+        event_name=data.get("eventName", ""),
+        event_date=data.get("date", ""),
+        cover_image=hero_image,
         dress_code=data.get("dressCode", ""),
-        inclusions=data.get("inclusions", []),
-        detail=event_detail,
+        inclusions=inclusions_data if isinstance(inclusions_data, list) else [],
+        detail=event_detail
     )
 
     # ----------------------------
-    # Handle EventGalleryImages
+    # Create gallery images
     # ----------------------------
     gallery_files = request.FILES.getlist("galleryImages")
+    gallery_list = []
     for file in gallery_files:
-        EventGalleryImage.objects.create(event=event, image=file)
+        gallery = EventGalleryImage.objects.create(event=event, image=file)
+        gallery_list.append(request.build_absolute_uri(gallery.image.url))
 
     # ----------------------------
-    # Handle Event Packages
+    # Manually construct plans with images
     # ----------------------------
-    for plan in plans_data:
-        plan_image = request.FILES.get(plan.get("planImageFieldName", ""))  # optional file field
-        EventPackage.objects.create(
+    packages_list = []
+    for idx, plan_json in enumerate(plans_json):
+        # Take image from separate form-data field
+        plan_image = request.FILES.get(f"plan_{idx}_planImage")
+
+        # Construct plan manually
+        package = EventPackage.objects.create(
             event=event,
-            plan_type=plan["planType"],
+            plan_type=plan_json.get("planType"),
             plan_image=plan_image,
-            description=plan.get("description", []),
-            price=plan["price"],
-            pricing_type=plan["pricingType"],
-            label=plan.get("label"),
+            description=plan_json.get("description", []),
+            price=plan_json.get("price", 0),
+            pricing_type=plan_json.get("pricingType", ""),
+            label=plan_json.get("label", "")
         )
 
+        packages_list.append({
+            "id": package.id,
+            "planType": package.plan_type,
+            "planImage": request.build_absolute_uri(package.plan_image.url) if package.plan_image else None,
+            "description": package.description,
+            "price": str(package.price),
+            "pricingType": package.pricing_type,
+            "label": package.label
+        })
+
     # ----------------------------
-    # Serialize and return
+    # Build response with absolute URLs
     # ----------------------------
-    serializer = EventSerializer(event, context={"request": request})
-    return Response(serializer.data, status=status.HTTP_201_CREATED)
+    response_data = {
+        "id": event.id,
+        "heroImage": request.build_absolute_uri(event.cover_image.url) if event.cover_image else None,
+        "eventName": event.event_name,
+        "venue": {
+            "address": event.detail.venue_address,
+            "description": event.detail.venue_description
+        },
+        "date": event.event_date,
+        "time": {
+            "guestArrival": event.detail.guest_arrival_time,
+            "programBegin": event.detail.program_begins_time,
+            "eventConclude": event.detail.event_concludes_time
+        },
+        "dressCode": event.dress_code,
+        "inclusions": event.inclusions,
+        "galleryImages": gallery_list,
+        "plans": packages_list
+    }
+
+    return Response(response_data, status=status.HTTP_201_CREATED)
 
 
 @swagger_auto_schema(
@@ -392,6 +405,7 @@ def delete_event(request, pk):
 )
 
 @api_view(["GET"])
+@permission_classes([AllowAny])
 def list_packages(request):
     packages = EventPackage.objects.all()
     serializer = EventPackageSerializer(packages, many=True)
@@ -824,34 +838,66 @@ def customer_delete(request, pk):
 @permission_classes([AllowAny])
 def dashboard_data(request):
     """
-    Dashboard stats including sales, customers, events, and orders.
+    Dashboard stats including sales, customers, events, orders, and packages.
     """
+
+    # ----------------------------
+    # Total sales
+    # ----------------------------
     total_sales = EventOrder.objects.aggregate(total=Sum("total_amount"))["total"] or 0
+
+    # ----------------------------
+    # Customers stats
+    # ----------------------------
     total_customers = Customer.objects.count()
     active_customers = (
         Customer.objects.annotate(order_count=Count("orders"))
         .filter(order_count__gt=0)
         .count()
     )
-    total_events = Event.objects.count()
-    total_orders = EventOrder.objects.count()
-    total_packages = EventPackage.objects.count()
 
+    # ----------------------------
+    # Event stats
+    # ----------------------------
+    total_events = Event.objects.count()
+    total_packages = EventPackage.objects.count()
+    total_orders = EventOrder.objects.count()
+
+    # ----------------------------
     # Top ordered package
+    # ----------------------------
     top_package = (
-        EventOrderItem.objects.values("package__package_name")
+        EventOrderItem.objects.values("package__plan_type")
         .annotate(total_quantity=Sum("quantity"))
         .order_by("-total_quantity")
         .first()
     )
+    if top_package:
+        top_package_data = {
+            "planType": top_package["package__plan_type"],
+            "total_quantity": top_package["total_quantity"]
+        }
+    else:
+        top_package_data = None
 
+    # ----------------------------
     # Recent 5 orders
+    # ----------------------------
     recent_orders = (
         EventOrder.objects.select_related("customer")
         .order_by("-created_at")[:5]
-        .values("order_id", "customer__name", "total_amount", "created_at")
+        .values(
+            "order_id",
+            "customer__name",
+            "customer__email",
+            "total_amount",
+            "created_at"
+        )
     )
 
+    # ----------------------------
+    # Build response
+    # ----------------------------
     data = {
         "total_sales": total_sales,
         "total_customers": total_customers,
@@ -859,7 +905,7 @@ def dashboard_data(request):
         "total_events": total_events,
         "total_orders": total_orders,
         "total_packages": total_packages,
-        "top_package": top_package,
+        "top_package": top_package_data,
         "recent_orders": list(recent_orders),
     }
 
